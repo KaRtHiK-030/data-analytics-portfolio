@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karthik Nagaraj Naik | Data Analyst Portfolio</title>
+  <title>Karthik Nagaraj Naik — Data Analyst</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050a14;
-      --bg-elevated: rgba(15, 23, 42, 0.72);
-      --border: rgba(148, 163, 184, 0.14);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --emerald: #10b981;
-      --indigo: #818cf8;
-      --amber: #f59e0b;
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #161f33;
+      --border: #1f2937;
+      --border-strong: #374151;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.12);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,311 +27,188 @@
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.12), transparent 35%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 40%),
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--cyan); text-decoration: none; transition: 0.2s; }
-    a:hover { color: #7dd3fc; }
+    a { color: inherit; text-decoration: none; transition: color 0.18s ease, border-color 0.18s ease; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
     /* Navbar */
     nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(5, 10, 20, 0.78);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 15px 0;
+      height: 64px;
     }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
-    }
-    .pulse-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
-    }
-    .nav-links { display: flex; gap: 26px; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a { color: var(--muted); }
+    .logo { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 0.88rem; color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
 
     /* Hero */
-    .hero {
-      padding: 68px 0 44px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .status-pill {
+    .hero { padding: 84px 0 56px; max-width: 740px; }
+    .availability {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      font-size: 0.78rem; font-weight: 600;
-      padding: 5px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 500; color: #34d399;
+      background: var(--green-dim); border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 22px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
       margin-bottom: 18px;
     }
-    .hero h1 {
-      font-size: 3rem; font-weight: 800; line-height: 1.1;
-      letter-spacing: -0.03em; margin-bottom: 16px;
-    }
-    .gradient-text {
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      color: var(--muted); font-size: 1.04rem; max-width: 580px; margin-bottom: 28px;
-    }
-    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.05rem; color: var(--muted); margin-bottom: 30px; max-width: 640px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
-      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
-      display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.18s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #6366f1);
-      color: #fff; border: none;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
-    }
-    .btn-primary:hover { transform: translateY(-2px); color: #fff; box-shadow: 0 12px 28px rgba(56, 189, 248, 0.38); }
-    .btn-glass {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn-glass:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #0b0f19; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-secondary { background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Hero Radar Card */
-    .chart-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      position: relative;
+    /* Stats Strip */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; margin-bottom: 72px;
     }
-    .chart-card-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; font-size: 0.8rem; color: var(--muted);
-    }
-    .chart-wrap { position: relative; height: 270px; width: 100%; }
+    .stat { background: var(--surface); padding: 20px 22px; }
+    .stat-val { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin: 18px 0 54px;
-    }
-    .kpi-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      backdrop-filter: blur(10px);
-      transition: 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-    .kpi-card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--cyan), var(--indigo));
-    }
-    .kpi-card:nth-child(2)::before { background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
-    .kpi-card:nth-child(3)::before { background: linear-gradient(90deg, var(--amber), #fb7185); }
-    .kpi-card:nth-child(4)::before { background: linear-gradient(90deg, var(--indigo), #c084fc); }
-    .kpi-card:hover { border-color: var(--border-glow); transform: translateY(-3px); }
-    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 2rem; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
-
-    /* Section Headers */
-    section { padding: 48px 0; }
-    .sec-head {
+    /* Section Header */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .sec-top {
       display: flex; justify-content: space-between; align-items: flex-end;
       flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
     }
-    .sec-eyebrow {
-      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--cyan); font-weight: 700; margin-bottom: 4px;
-    }
-    .sec-head h2 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-top h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-top p { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
 
-    /* Filter Pills */
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Filter Tabs */
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
     .filter-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 15px; border-radius: 999px;
-      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.18s;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); padding: 6px 14px; border-radius: 7px;
+      font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: 0.15s;
     }
-    .filter-btn:hover, .filter-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
 
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 22px;
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .project-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+    .card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+
+    .preview {
+      height: 185px; background: #0d1322; border-bottom: 1px solid var(--border);
+      overflow: hidden; position: relative; display: block;
+    }
+    .preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+    /* Clean CSS Mini-Chart Preview for Project 2 */
+    .mini-chart {
+      height: 100%; padding: 24px 26px 18px;
       display: flex; flex-direction: column; justify-content: space-between;
-      backdrop-filter: blur(10px);
-      transition: all 0.25s ease;
     }
-    .project-card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    .mini-chart-title { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 105px; padding-top: 10px; }
+    .bar {
+      flex: 1; background: rgba(56, 189, 248, 0.22); border-top: 2px solid var(--accent);
+      border-radius: 4px 4px 0 0;
     }
-    .thumb-wrap {
-      position: relative; height: 195px; overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      background: #0b1324;
-    }
-    .project-thumb {
-      width: 100%; height: 100%; object-fit: cover; object-position: top;
-      transition: transform 0.35s ease; display: block;
-    }
-    .project-card:hover .project-thumb { transform: scale(1.04); }
-    .thumb-visual {
-      height: 100%; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 8px;
-      padding: 20px; text-align: center;
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.2), transparent 60%),
-                  linear-gradient(135deg, #0f172a, #090f1d);
-    }
-    .thumb-visual .big-icon { font-size: 2rem; }
-    .thumb-visual strong { font-size: 1.05rem; color: var(--text); }
-    .thumb-visual span { font-size: 0.8rem; color: var(--cyan); }
+    .bar.hi { background: rgba(16, 185, 129, 0.25); border-top-color: var(--green); }
 
-    .project-body { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; }
-    .project-body h3 { font-size: 1.18rem; margin-bottom: 10px; line-height: 1.3; }
-    .project-body h3 a { color: var(--text); }
-    .project-body h3 a:hover { color: var(--cyan); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    /* Clean SQL Code Preview for Project 3 */
+    .sql-preview {
+      height: 100%; padding: 18px 20px; font-size: 0.74rem; line-height: 1.6;
+      color: #94a3b8; overflow: hidden;
+    }
+    .kw { color: #38bdf8; }
+    .fn { color: #34d399; }
+
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-body h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 8px; }
+    .card-body h3 a:hover { color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tag {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #7dd3fc;
-      font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+      font-size: 0.73rem; font-weight: 500; color: var(--accent);
+      background: var(--accent-dim); padding: 2px 8px; border-radius: 5px;
     }
-    .project-body p { font-size: 0.91rem; color: var(--muted); margin-bottom: 16px; }
-    .insight-strip {
-      background: rgba(16, 185, 129, 0.08);
-      border-left: 3px solid var(--emerald);
-      padding: 10px 12px; border-radius: 0 8px 8px 0;
-      font-size: 0.83rem; color: #e2e8f0; margin-top: auto;
+    .card-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .metrics {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: #d1d5db;
     }
-    .project-footer {
-      padding: 14px 22px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.86rem; font-weight: 600;
-      background: rgba(15, 23, 42, 0.5);
-    }
+    .metrics span { background: rgba(255,255,255,0.04); padding: 3px 8px; border-radius: 5px; }
 
-    /* Skills Bento */
-    .skills-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .skill-group {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 20px;
     }
-    .skill-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px;
-      transition: 0.2s;
-    }
-    .skill-card:hover { border-color: var(--border-glow); }
-    .skill-card h3 { font-size: 0.95rem; color: var(--cyan); margin-bottom: 10px; }
-    .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .skill-pill {
-      background: rgba(148, 163, 184, 0.1);
-      border: 1px solid var(--border);
-      color: #e2e8f0; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;
-    }
+    .skill-group h3 { font-size: 0.88rem; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+    .skill-group ul { list-style: none; font-size: 0.88rem; color: var(--muted); display: grid; gap: 6px; }
 
-    /* Certificates Grid */
-    .cert-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;
-    }
+    /* Certifications */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .cert-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px;
       display: flex; flex-direction: column; justify-content: space-between;
-      transition: 0.2s;
     }
-    .cert-card:hover { border-color: var(--emerald); transform: translateY(-3px); }
-    .cert-issuer { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald); font-weight: 700; margin-bottom: 6px; }
-    .cert-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .cert-card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
-    .cert-meta {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted);
+    .cert-issuer { font-size: 0.76rem; color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .cert-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .cert-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .cert-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--muted);
     }
-    .verify-btn {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399; padding: 4px 11px; border-radius: 999px; font-weight: 600;
-    }
-    .verify-btn:hover { background: var(--emerald); color: #050a14; }
+    .cert-link { color: var(--accent); font-weight: 600; }
+    .cert-link:hover { text-decoration: underline; }
 
-    /* Contact / Footer */
-    .contact-banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
-      border: 1px solid var(--border);
-      border-radius: 18px; padding: 36px 28px;
-      text-align: center; margin-top: 20px;
+    /* Footer / Contact */
+    footer { border-top: 1px solid var(--border); padding: 48px 0 40px; }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
     }
-    .contact-banner h2 { font-size: 1.7rem; margin-bottom: 8px; }
-    .contact-banner p { color: var(--muted); margin-bottom: 22px; }
-    .contact-chips {
-      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    .footer-left h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .footer-left p { font-size: 0.88rem; color: var(--muted); }
+    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-pill {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; color: var(--text);
     }
-    .contact-chip {
-      background: rgba(5, 10, 20, 0.7);
-      border: 1px solid var(--border);
-      color: var(--text); padding: 10px 16px; border-radius: 10px;
-      font-size: 0.88rem; font-weight: 500;
-    }
-    .contact-chip:hover { border-color: var(--cyan); color: var(--cyan); }
-    footer {
-      text-align: center; padding: 32px 0; color: var(--muted); font-size: 0.84rem;
-    }
+    .contact-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .copy { margin-top: 28px; font-size: 0.8rem; color: #6b7280; }
 
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding-top: 42px; }
-      .hero h1 { font-size: 2.2rem; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
+      .hero { padding: 56px 0 36px; }
     }
   </style>
 </head>
@@ -339,14 +216,10 @@
 
   <nav>
     <div class="container nav-inner">
-      <div class="brand">
-        <span class="pulse-dot"></span>
-        Karthik Nagaraj Naik
-        <span class="mono" style="font-size: 0.76rem; color: var(--cyan); font-weight: 600;">/data-analyst</span>
-      </div>
+      <div class="logo">Karthik Nagaraj Naik<span>.</span></div>
       <div class="nav-links">
         <a href="#projects">Projects</a>
-        <a href="#skills">Tech Stack</a>
+        <a href="#skills">Skills</a>
         <a href="#certifications">Certifications</a>
         <a href="#contact">Contact</a>
       </div>
@@ -357,68 +230,49 @@
 
     <!-- HERO -->
     <header class="hero">
-      <div>
-        <div class="status-pill">● Available for Data Analyst Roles • Bengaluru</div>
-        <h1>
-          Turning Raw Data Into <br />
-          <span class="gradient-text">Actionable Insights</span>
-        </h1>
-        <p>
-          I'm <strong>Karthik Nagaraj Naik</strong>, a Computer Science Engineering student specializing in
-          <strong>SQL, Python, Power BI, Tableau, and Excel</strong>. I design end-to-end analytics pipelines
-          and executive dashboards that quantify churn risk, uncover revenue trends, and drive business decisions.
-        </p>
-        <div class="btn-row">
-          <a href="#projects" class="btn btn-primary">Explore Dashboards ↓</a>
-          <!-- Add your Resume PDF link here once compiled -->
-          <a href="#" class="btn btn-glass" title="Resume link coming soon">Resume (Soon)</a>
-          <a href="https://github.com/KaRtHiK-030" target="_blank" class="btn btn-glass">GitHub ↗</a>
-          <a href="https://karthik-030.github.io/" target="_blank" class="btn btn-glass">SDE Portfolio ↗</a>
-        </div>
+      <div class="availability">
+        <span class="dot"></span> Open to Data Analyst Roles • Bengaluru, India
       </div>
-
-      <!-- Interactive Chart.js Radar -->
-      <div class="chart-card">
-        <div class="chart-card-head">
-          <span class="mono">SKILL_PROFICIENCY.JSON</span>
-          <span style="color: var(--emerald);">● Interactive</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="skillsRadar"></canvas>
-        </div>
+      <h1>Data Analyst turning raw datasets into <span>clear business decisions.</span></h1>
+      <p>
+        I'm <strong>Karthik Nagaraj Naik</strong>, a Computer Science Engineering student specializing in
+        SQL, Python, Power BI, Tableau, and Excel. I build end-to-end analytics workflows and executive
+        dashboards that uncover churn drivers, revenue trends, and operational insights.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <!-- Add your compiled Resume PDF link here later -->
+        <a href="#" class="btn btn-secondary" title="Resume link coming soon">Resume (Soon)</a>
+        <a href="https://github.com/KaRtHiK-030" target="_blank" class="btn btn-secondary">GitHub ↗</a>
       </div>
     </header>
 
-    <!-- ANIMATED KPI STRIP -->
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Analytics Projects</div>
-        <div class="kpi-value" data-target="3">0</div>
-        <div class="kpi-sub">SQL, Python, Power BI, Excel</div>
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val">3</div>
+        <div class="stat-lbl">Analytics Projects</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Records Modeled</div>
-        <div class="kpi-value" data-target="7043" data-suffix="+">0</div>
-        <div class="kpi-sub">Cleaned &amp; Analyzed Rows</div>
+      <div class="stat">
+        <div class="stat-val">7,043+</div>
+        <div class="stat-lbl">Records Cleaned &amp; Modeled</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Revenue Risk Found</div>
-        <div class="kpi-value" data-prefix="$" data-target="139" data-suffix="K">0</div>
-        <div class="kpi-sub">Monthly Telecom Churn Impact</div>
+      <div class="stat">
+        <div class="stat-val">$139K/mo</div>
+        <div class="stat-lbl">Churn Risk Quantified</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Verified Certs</div>
-        <div class="kpi-value" data-target="3">0</div>
-        <div class="kpi-sub">One Roadmap, Deloitte, Kaggle</div>
+      <div class="stat">
+        <div class="stat-val">3</div>
+        <div class="stat-lbl">Verified Certifications</div>
       </div>
     </div>
 
     <!-- PROJECTS -->
     <section id="projects">
-      <div class="sec-head">
+      <div class="sec-top">
         <div>
-          <div class="sec-eyebrow mono">// PORTFOLIO_BUILDS</div>
-          <h2>Featured Analytics Projects</h2>
+          <h2>Featured Projects</h2>
+          <p>Click any project title to open its GitHub repository, SQL scripts, and documentation.</p>
         </div>
         <div class="filters">
           <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
@@ -432,15 +286,14 @@
       <div class="projects-grid">
 
         <!-- Project 1 -->
-        <article class="project-card" data-tools="python sql powerbi">
-          <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" class="thumb-wrap">
+        <article class="card" data-tools="python sql powerbi">
+          <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" class="preview">
             <img
-              class="project-thumb"
               src="https://raw.githubusercontent.com/KaRtHiK-030/telecom-churn-sql-powerbi/main/screenshots/churn_dashboard.png"
               alt="Telecom Customer Churn Power BI Dashboard"
             />
           </a>
-          <div class="project-body">
+          <div class="card-body">
             <h3>
               <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">
                 Telecom Customer Churn Analysis ↗
@@ -453,29 +306,34 @@
               <span class="tag">DAX</span>
             </div>
             <p>
-              End-to-end churn pipeline across 7,043 customer records. Cleaned missing billing values and engineered
-              tenure cohorts in Python, quantified churn drivers in MySQL, and built an executive Power BI dashboard.
+              End-to-end churn pipeline across 7,043 customer records. Cleaned billing values and engineered
+              tenure cohorts in Python, quantified churn segments in MySQL, and built an executive Power BI dashboard.
             </p>
-            <div class="insight-strip">
-              <strong>Key Impact:</strong> Pinpointed 26.5% churn ($139,131/mo at risk) — 42.7% in month-to-month contracts &amp; 47.4% in year-1 tenure.
+            <div class="metrics">
+              <span>26.5% Churn</span>
+              <span>$139,131/mo Risk</span>
+              <span>42.7% M2M Churn</span>
             </div>
-          </div>
-          <div class="project-footer">
-            <span class="mono" style="font-size: 0.78rem; color: var(--muted);">END-TO-END PIPELINE</span>
-            <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">View Repo →</a>
           </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="project-card" data-tools="excel powerbi">
-          <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" class="thumb-wrap">
-            <div class="thumb-visual">
-              <div class="big-icon">☕📊</div>
-              <strong>Retail Coffee Shop Sales Dashboard</strong>
-              <span class="mono">Excel • Pivot Tables • Store Slicers</span>
+        <article class="card" data-tools="excel powerbi">
+          <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" class="preview">
+            <div class="mini-chart">
+              <div class="mini-chart-title mono">REVENUE_BY_HOUR • RETAIL DASHBOARD</div>
+              <div class="bars">
+                <div class="bar" style="height: 38%;"></div>
+                <div class="bar" style="height: 62%;"></div>
+                <div class="bar hi" style="height: 92%;"></div>
+                <div class="bar hi" style="height: 100%;"></div>
+                <div class="bar" style="height: 74%;"></div>
+                <div class="bar" style="height: 55%;"></div>
+                <div class="bar" style="height: 44%;"></div>
+              </div>
             </div>
           </a>
-          <div class="project-body">
+          <div class="card-body">
             <h3>
               <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">
                 Retail Coffee Shop Sales Dashboard ↗
@@ -484,53 +342,53 @@
             <div class="tags">
               <span class="tag">Excel</span>
               <span class="tag">Power BI</span>
-              <span class="tag">KPI Design</span>
+              <span class="tag">Pivot Tables</span>
             </div>
             <p>
-              Interactive retail sales dashboard tracking monthly revenue trends, peak ordering hours, day-of-week volume,
-              and product category contributions across multiple store locations.
+              Interactive sales dashboard tracking monthly revenue trends, peak ordering hours, day-of-week volume,
+              and product category performance across multiple store locations.
             </p>
-            <div class="insight-strip">
-              <strong>Highlight:</strong> Dynamic KPI cards and store-level slicers (Astoria, Hell's Kitchen, Lower Manhattan) for instant drill-down.
+            <div class="metrics">
+              <span>Dynamic KPIs</span>
+              <span>3 Store Slicers</span>
+              <span>Hourly Trends</span>
             </div>
-          </div>
-          <div class="project-footer">
-            <span class="mono" style="font-size: 0.78rem; color: var(--muted);">BI &amp; REPORTING</span>
-            <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">View Repo →</a>
           </div>
         </article>
 
         <!-- Project 3 -->
-        <article class="project-card" data-tools="sql">
-          <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" class="thumb-wrap">
-            <div class="thumb-visual">
-              <div class="big-icon">🗄️📈</div>
-              <strong>Global Tech Layoffs SQL EDA</strong>
-              <span class="mono">MySQL • CTEs • Window Functions</span>
+        <article class="card" data-tools="sql">
+          <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" class="preview">
+            <div class="sql-preview mono">
+              <span class="kw">WITH</span> rolling_totals <span class="kw">AS</span> (<br>
+              &nbsp;&nbsp;<span class="kw">SELECT</span> <span class="fn">SUBSTRING</span>(date, 1, 7) <span class="kw">AS</span> month,<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">SUM</span>(total_laid_off) <span class="kw">AS</span> laid_off<br>
+              &nbsp;&nbsp;<span class="kw">FROM</span> layoffs_staging2<br>
+              &nbsp;&nbsp;<span class="kw">GROUP BY</span> 1<br>
+              )<br>
+              <span class="kw">SELECT</span> month, <span class="fn">SUM</span>(laid_off) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> month)...
             </div>
           </a>
-          <div class="project-body">
+          <div class="card-body">
             <h3>
               <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">
-                Global Tech Layoffs — Cleaning &amp; EDA ↗
+                Global Tech Layoffs — SQL Cleaning &amp; EDA ↗
               </a>
             </h3>
             <div class="tags">
               <span class="tag">MySQL</span>
               <span class="tag">Data Cleaning</span>
-              <span class="tag">EDA</span>
+              <span class="tag">Window Functions</span>
             </div>
             <p>
-              Cleaned and standardized a multi-year global tech layoffs dataset by deduplicating records, handling nulls,
+              Cleaned and standardized a multi-year global tech layoffs dataset by removing duplicates, handling nulls,
               and normalizing industry and location fields prior to exploratory SQL analysis.
             </p>
-            <div class="insight-strip">
-              <strong>SQL Techniques:</strong> CTEs, rolling monthly totals, and window functions to rank top impacted industries and companies.
+            <div class="metrics">
+              <span>CTEs</span>
+              <span>Rolling Totals</span>
+              <span>Industry Rankings</span>
             </div>
-          </div>
-          <div class="project-footer">
-            <span class="mono" style="font-size: 0.78rem; color: var(--muted);">SQL ANALYTICS</span>
-            <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">View Repo →</a>
           </div>
         </article>
 
@@ -539,63 +397,54 @@
 
     <!-- SKILLS -->
     <section id="skills">
-      <div class="sec-head">
+      <div class="sec-top">
         <div>
-          <div class="sec-eyebrow mono">// TECH_STACK</div>
-          <h2>Tools &amp; Technologies</h2>
+          <h2>Technical Skills</h2>
+          <p>Core analytics, visualization, and cloud data stack.</p>
         </div>
       </div>
       <div class="skills-grid">
-        <div class="skill-card">
+        <div class="skill-group">
           <h3>Programming &amp; Querying</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">SQL (MySQL)</span>
-            <span class="skill-pill">Google BigQuery</span>
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">Pandas</span>
-            <span class="skill-pill">NumPy</span>
-            <span class="skill-pill">Matplotlib</span>
-            <span class="skill-pill">R</span>
-          </div>
+          <ul>
+            <li>SQL (MySQL, Google BigQuery)</li>
+            <li>Python (Pandas, NumPy, Matplotlib)</li>
+            <li>R</li>
+          </ul>
         </div>
-        <div class="skill-card">
+        <div class="skill-group">
           <h3>BI &amp; Visualization</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">Power BI</span>
-            <span class="skill-pill">DAX</span>
-            <span class="skill-pill">Power Query</span>
-            <span class="skill-pill">Tableau</span>
-            <span class="skill-pill">Excel Dashboards</span>
-            <span class="skill-pill">Pivot Tables</span>
-          </div>
+          <ul>
+            <li>Power BI (DAX, Power Query)</li>
+            <li>Tableau</li>
+            <li>Excel (Pivot Tables, XLOOKUP)</li>
+          </ul>
         </div>
-        <div class="skill-card">
+        <div class="skill-group">
           <h3>Cloud &amp; Data Platforms</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">Microsoft Azure</span>
-            <span class="skill-pill">AWS</span>
-            <span class="skill-pill">Databricks</span>
-          </div>
+          <ul>
+            <li>Microsoft Azure</li>
+            <li>AWS</li>
+            <li>Databricks</li>
+          </ul>
         </div>
-        <div class="skill-card">
-          <h3>Workflow &amp; Core Concepts</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">Data Cleaning</span>
-            <span class="skill-pill">EDA</span>
-            <span class="skill-pill">Data Fundamentals</span>
-            <span class="skill-pill">Git &amp; GitHub</span>
-            <span class="skill-pill">VS Code</span>
-          </div>
+        <div class="skill-group">
+          <h3>Workflow &amp; Concepts</h3>
+          <ul>
+            <li>Data Cleaning &amp; EDA</li>
+            <li>Data Fundamentals</li>
+            <li>Git, GitHub &amp; VS Code</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <!-- CERTIFICATIONS -->
     <section id="certifications">
-      <div class="sec-head">
+      <div class="sec-top">
         <div>
-          <div class="sec-eyebrow mono">// VERIFIED_CREDENTIALS</div>
           <h2>Certifications &amp; Achievements</h2>
+          <p>Verified credentials and practical job simulations.</p>
         </div>
       </div>
       <div class="cert-grid">
@@ -604,11 +453,11 @@
           <div>
             <div class="cert-issuer">One Roadmap • Dec 30, 2026</div>
             <h3>Data Analyst Skill Certification</h3>
-            <p>Passed the One Roadmap Data Analyst Skill Certification Test validating SQL, Excel, Power BI, and analytics fundamentals.</p>
+            <p>Passed the One Roadmap Data Analyst Skill Certification Test covering SQL, Excel, Power BI, and core analytics.</p>
           </div>
-          <div class="cert-meta">
-            <span class="mono">ID: CERT-71DEAC45</span>
-            <a class="verify-btn" href="https://www.oneroadmap.io/skills/da/certificate/CERT-71DEAC45" target="_blank">Verify ↗</a>
+          <div class="cert-foot">
+            <span class="mono">CERT-71DEAC45</span>
+            <a class="cert-link" href="https://www.oneroadmap.io/skills/da/certificate/CERT-71DEAC45" target="_blank">Verify ↗</a>
           </div>
         </div>
 
@@ -616,108 +465,53 @@
           <div>
             <div class="cert-issuer">Deloitte (Forage) • Dec 31, 2026</div>
             <h3>Data Analytics Job Simulation</h3>
-            <p>Completed practical industry tasks in Data Analysis (Tableau telemetry dashboarding) and Forensic Technology (Excel pay-equality classification).</p>
+            <p>Completed practical tasks in Data Analysis (Tableau telemetry dashboarding) and Forensic Technology (Excel pay-equality classification).</p>
           </div>
-          <div class="cert-meta">
+          <div class="cert-foot">
             <span class="mono">Code: 9ne7RyesTYjmWsQ3Z</span>
-            <span class="verify-btn">Verified</span>
+            <span style="color: var(--green); font-weight: 600;">Verified</span>
           </div>
         </div>
 
         <div class="cert-card">
           <div>
             <div class="cert-issuer">Kaggle Learn • Dec 31, 2026</div>
-            <h3>Intro to SQL — Certificate of Completion</h3>
-            <p>Completed hands-on SQL and Google BigQuery exercises covering aggregations, filtering, joins, and analytical querying.</p>
+            <h3>Intro to SQL</h3>
+            <p>Completed hands-on SQL and Google BigQuery exercises covering aggregations, filtering, joins, and analytical queries.</p>
           </div>
-          <div class="cert-meta">
+          <div class="cert-foot">
             <span class="mono">SQL &amp; BigQuery</span>
-            <span class="verify-btn">Completed</span>
+            <span style="color: var(--green); font-weight: 600;">Completed</span>
           </div>
         </div>
 
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="contact-banner">
-        <h2>Let's Talk Data</h2>
-        <p>Open to Data Analyst, Business Analyst, and BI Intern / Full-Time opportunities in Bengaluru or Remote.</p>
-        <div class="contact-chips">
-          <a class="contact-chip" href="mailto:karthiknknaik297@gmail.com">✉ karthiknknaik297@gmail.com</a>
-          <a class="contact-chip" href="tel:+917829435689">📞 +91 78294 35689</a>
-          <a class="contact-chip" href="https://github.com/KaRtHiK-030" target="_blank">💻 GitHub</a>
-          <a class="contact-chip" href="https://karthik-030.github.io/" target="_blank">🌐 SDE Portfolio</a>
-        </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
+  <footer id="contact">
     <div class="container">
-      © 2026 Karthik Nagaraj Naik • Built for Data Analytics
+      <div class="footer-inner">
+        <div class="footer-left">
+          <h3>Karthik Nagaraj Naik</h3>
+          <p>Bengaluru, India • Open to Data Analyst &amp; BI Opportunities</p>
+        </div>
+        <div class="contact-links">
+          <a class="contact-pill" href="mailto:karthiknknaik297@gmail.com">karthiknknaik297@gmail.com</a>
+          <a class="contact-pill" href="tel:+917829435689">+91 78294 35689</a>
+          <a class="contact-pill" href="https://github.com/KaRtHiK-030" target="_blank">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="copy">© 2026 Karthik Nagaraj Naik</div>
     </div>
   </footer>
 
   <script>
-    // Interactive Skill Radar Chart
-    const ctx = document.getElementById('skillsRadar').getContext('2d');
-    new Chart(ctx, {
-      type: 'radar',
-      data: {
-        labels: ['SQL / BigQuery', 'Power BI / DAX', 'Python / Pandas', 'Excel', 'Tableau', 'Cloud (Azure/AWS)'],
-        datasets: [{
-          label: 'Proficiency',
-          data: [92, 90, 86, 88, 82, 75],
-          backgroundColor: 'rgba(56, 189, 248, 0.2)',
-          borderColor: '#38bdf8',
-          pointBackgroundColor: '#10b981',
-          pointBorderColor: '#050a14',
-          pointHoverBackgroundColor: '#fff',
-          borderWidth: 2
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          r: {
-            min: 0,
-            max: 100,
-            ticks: { display: false, stepSize: 25 },
-            grid: { color: 'rgba(148, 163, 184, 0.15)' },
-            angleLines: { color: 'rgba(148, 163, 184, 0.15)' },
-            pointLabels: { color: '#cbd5e1', font: { size: 11, family: 'Inter' } }
-          }
-        },
-        plugins: { legend: { display: false } }
-      }
-    });
-
-    // Animated KPI Counters
-    document.querySelectorAll('.kpi-value').forEach(el => {
-      const target = +el.dataset.target;
-      const prefix = el.dataset.prefix || '';
-      const suffix = el.dataset.suffix || '';
-      let current = 0;
-      const step = Math.max(1, Math.ceil(target / 45));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) {
-          current = target;
-          clearInterval(timer);
-        }
-        el.textContent = prefix + current.toLocaleString() + suffix;
-      }, 24);
-    });
-
-    // Project Tool Filter
     function filterProjects(tool, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.project-card').forEach(card => {
+      document.querySelectorAll('.card').forEach(card => {
         const tools = card.getAttribute('data-tools');
         card.style.display = (tool === 'all' || tools.includes(tool)) ? 'flex' : 'none';
       });
