@@ -6,389 +6,536 @@
   <title>Karthik Nagaraj Naik — Data Analyst</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #111827;
-      --surface-hover: #161f33;
-      --border: #1f2937;
-      --border-strong: #374151;
-      --text: #f9fafb;
-      --muted: #9ca3af;
+      --bg: #030712;
+      --surface: #0b1120;
+      --surface-2: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dim: rgba(56, 189, 248, 0.12);
+      --accent-2: #818cf8;
       --green: #10b981;
-      --green-dim: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; transition: color 0.18s ease, border-color 0.18s ease; }
+    /* Ambient top glow */
+    .ambient-glow {
+      position: fixed; top: -220px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 520px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.16) 0%, rgba(129, 140, 248, 0.08) 45%, transparent 72%);
+      filter: blur(40px);
+    }
+
+    h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
-    /* Navbar */
+    /* Floating Pill Navbar */
+    .nav-wrap {
+      position: sticky; top: 16px; z-index: 50;
+      display: flex; justify-content: center; padding: 0 16px;
+    }
     nav {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 15, 25, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
+      width: 100%; max-width: 1092px;
       display: flex; justify-content: space-between; align-items: center;
-      height: 64px;
+      padding: 12px 22px; border-radius: 999px;
+      background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
-    .logo { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; font-size: 0.88rem; color: var(--muted); font-weight: 500; }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem;
+    }
+    .brand-badge {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #030712; display: grid; place-items: center;
+      font-size: 0.78rem; font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 24px; font-size: 0.88rem; color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
-
-    /* Hero */
-    .hero { padding: 84px 0 56px; max-width: 740px; }
-    .availability {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.8rem; font-weight: 500; color: #34d399;
-      background: var(--green-dim); border: 1px solid rgba(16, 185, 129, 0.28);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 22px;
+    .nav-cta {
+      background: var(--text); color: #030712; font-weight: 700; font-size: 0.84rem;
+      padding: 8px 16px; border-radius: 999px; transition: 0.2s;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* Hero Bento */
+    .hero {
+      padding: 64px 0 40px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch;
+    }
+    .hero-main {
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.8), rgba(11, 17, 32, 0.95));
+      border: 1px solid var(--border); border-radius: 24px; padding: 40px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .hero-main::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(600px circle at 0% 0%, rgba(56, 189, 248, 0.09), transparent 45%);
+    }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399; font-size: 0.78rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 10px var(--green); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
     .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-      font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+      font-size: clamp(2.1rem, 3.8vw, 3.15rem); line-height: 1.08;
+      letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    .grad {
+      background: linear-gradient(95deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 540px; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+
+    /* Interactive Mini-Dashboard Widget */
+    .live-widget {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .widget-top {
+      display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 18px;
     }
-    .hero h1 span { color: var(--accent); }
-    .hero p { font-size: 1.05rem; color: var(--muted); margin-bottom: 30px; max-width: 640px; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
-      transition: all 0.18s ease;
+    .widget-title { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .widget-tabs {
+      display: flex; gap: 4px; background: rgba(255, 255, 255, 0.04);
+      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
     }
-    .btn-primary { background: var(--accent); color: #0b0f19; }
-    .btn-primary:hover { background: #7dd3fc; }
-    .btn-secondary { background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Stats Strip */
-    .stats {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-      background: var(--border); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden; margin-bottom: 72px;
+    .w-tab {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 7px;
+      cursor: pointer; transition: 0.18s; font-family: inherit;
     }
-    .stat { background: var(--surface); padding: 20px 22px; }
-    .stat-val { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .w-tab.active { background: var(--accent); color: #030712; }
 
-    /* Section Header */
-    section { padding: 48px 0; border-top: 1px solid var(--border); }
-    .sec-top {
+    .w-kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .w-kpi {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
+    }
+    .w-kpi-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .w-kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.55rem; font-weight: 700; margin-top: 2px; }
+
+    .w-chart-box {
+      background: rgba(3, 7, 18, 0.6); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .w-bars { display: flex; align-items: flex-end; gap: 10px; height: 110px; }
+    .w-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .w-bar {
+      width: 100%; border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--accent), rgba(56, 189, 248, 0.15));
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .w-bar.peak { background: linear-gradient(180deg, var(--green), rgba(16, 185, 129, 0.18)); }
+    .w-bar-lbl { font-size: 0.68rem; color: var(--muted); }
+
+    .w-insight {
+      font-size: 0.82rem; color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.07); border-left: 3px solid var(--accent);
+      padding: 10px 12px; border-radius: 0 10px 10px 0;
+    }
+
+    /* Spotlight Card Effect */
+    .spotlight {
+      position: relative; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .spotlight::before {
+      content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s;
+      background: radial-gradient(450px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.12), transparent 45%);
+      pointer-events: none;
+    }
+    .spotlight:hover::before { opacity: 1; }
+    .spotlight:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+
+    /* Section Styling */
+    section { padding: 64px 0; }
+    .sec-head {
       display: flex; justify-content: space-between; align-items: flex-end;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 32px;
     }
-    .sec-top h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    .sec-top p { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+    .eyebrow {
+      font-size: 0.76rem; color: var(--accent); letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 600; margin-bottom: 6px;
+    }
+    .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
 
-    /* Filter Tabs */
-    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-btn {
-      background: transparent; border: 1px solid var(--border);
-      color: var(--muted); padding: 6px 14px; border-radius: 7px;
-      font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: 0.15s;
+    /* Filter Pills */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: 0.18s; font-family: inherit;
     }
-    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    .filter-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+    .f-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+    .f-btn.active { background: var(--text); color: #030712; border-color: var(--text); }
 
-    /* Projects */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+    /* Projects Bento Grid */
+    .projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+    .p-card { display: flex; flex-direction: column; }
+    .p-card.featured { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 1fr; }
+    .p-card.half { grid-column: span 6; }
 
-    .preview {
-      height: 185px; background: #0d1322; border-bottom: 1px solid var(--border);
-      overflow: hidden; position: relative; display: block;
+    .p-media {
+      background: #060b16; border-bottom: 1px solid var(--border);
+      overflow: hidden; position: relative; min-height: 240px; display: block;
     }
-    .preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .p-card.featured .p-media { border-bottom: none; border-right: 1px solid var(--border); min-height: 320px; }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.45s ease; display: block; }
+    .p-card:hover .p-media img { transform: scale(1.03); }
 
-    /* Clean CSS Mini-Chart Preview for Project 2 */
-    .mini-chart {
-      height: 100%; padding: 24px 26px 18px;
-      display: flex; flex-direction: column; justify-content: space-between;
+    /* Custom Visuals for Project 2 & 3 */
+    .code-canvas {
+      height: 100%; padding: 24px; font-size: 0.78rem; line-height: 1.7; color: #94a3b8;
+      background: radial-gradient(circle at top right, rgba(129, 140, 248, 0.12), transparent 55%), #060b16;
     }
-    .mini-chart-title { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .bars { display: flex; align-items: flex-end; gap: 10px; height: 105px; padding-top: 10px; }
-    .bar {
-      flex: 1; background: rgba(56, 189, 248, 0.22); border-top: 2px solid var(--accent);
-      border-radius: 4px 4px 0 0;
-    }
-    .bar.hi { background: rgba(16, 185, 129, 0.25); border-top-color: var(--green); }
+    .kw { color: #38bdf8; } .fn { color: #34d399; } .str { color: #fbbf24; }
 
-    /* Clean SQL Code Preview for Project 3 */
-    .sql-preview {
-      height: 100%; padding: 18px 20px; font-size: 0.74rem; line-height: 1.6;
-      color: #94a3b8; overflow: hidden;
+    .p-body { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .p-tag {
+      font-size: 0.74rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.22);
     }
-    .kw { color: #38bdf8; }
-    .fn { color: #34d399; }
+    .p-body h3 { font-size: 1.35rem; margin-bottom: 10px; line-height: 1.25; }
+    .p-body h3 a:hover { color: var(--accent); }
+    .p-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
 
-    .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
-    .card-body h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 8px; }
-    .card-body h3 a:hover { color: var(--accent); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tag {
-      font-size: 0.73rem; font-weight: 500; color: var(--accent);
-      background: var(--accent-dim); padding: 2px 8px; border-radius: 5px;
+    .p-metrics {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
     }
-    .card-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
-    .metrics {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;
-      padding-top: 12px; border-top: 1px solid var(--border);
-      font-size: 0.78rem; color: #d1d5db;
+    .p-metric {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.78rem;
     }
-    .metrics span { background: rgba(255,255,255,0.04); padding: 3px 8px; border-radius: 5px; }
+    .p-metric strong { display: block; color: var(--text); font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif; }
+    .p-metric span { color: var(--muted); }
 
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-    .skill-group {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 18px 20px;
+    .p-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 600; font-size: 0.88rem; color: var(--accent);
     }
-    .skill-group h3 { font-size: 0.88rem; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
-    .skill-group ul { list-style: none; font-size: 0.88rem; color: var(--muted); display: grid; gap: 6px; }
+    .p-link:hover { gap: 10px; }
+
+    /* Skills Bento */
+    .skills-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .s-card { padding: 24px; }
+    .s-icon {
+      width: 38px; height: 38px; border-radius: 10px; margin-bottom: 16px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25);
+      display: grid; place-items: center; color: var(--accent); font-weight: 700; font-size: 0.9rem;
+    }
+    .s-card h3 { font-size: 1.02rem; margin-bottom: 12px; }
+    .s-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .s-pill {
+      font-size: 0.78rem; color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 7px;
+    }
 
     /* Certifications */
-    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .cert-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .cert-issuer { font-size: 0.76rem; color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-    .cert-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
-    .cert-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
-    .cert-foot {
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .c-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .c-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .c-issuer { font-size: 0.76rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.06em; }
+    .c-date { font-size: 0.74rem; color: var(--muted); }
+    .c-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .c-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+    .c-foot {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 12px; border-top: 1px solid var(--border);
-      font-size: 0.78rem; color: var(--muted);
+      padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--muted);
     }
-    .cert-link { color: var(--accent); font-weight: 600; }
-    .cert-link:hover { text-decoration: underline; }
+    .verify-pill {
+      color: #34d399; background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 11px; border-radius: 999px; font-weight: 600;
+    }
+    .verify-pill:hover { background: var(--green); color: #030712; }
 
-    /* Footer / Contact */
-    footer { border-top: 1px solid var(--border); padding: 48px 0 40px; }
-    .footer-inner {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 20px;
+    /* Contact CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 48px 32px; text-align: center;
     }
-    .footer-left h3 { font-size: 1.15rem; margin-bottom: 4px; }
-    .footer-left p { font-size: 0.88rem; color: var(--muted); }
-    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
-    .contact-pill {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; color: var(--text);
+    .cta-box h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 540px; margin: 0 auto 28px; }
+    .contact-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .c-pill {
+      background: rgba(3, 7, 18, 0.75); border: 1px solid var(--border);
+      padding: 11px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 500;
+      transition: 0.2s;
     }
-    .contact-pill:hover { border-color: var(--accent); color: var(--accent); }
-    .copy { margin-top: 28px; font-size: 0.8rem; color: #6b7280; }
+    .c-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-    @media (max-width: 760px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
+    footer { text-align: center; padding: 36px 0 44px; color: #64748b; font-size: 0.82rem; }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .p-card.featured { grid-template-columns: 1fr; }
+      .p-card.featured .p-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 220px; }
+      .p-card.half { grid-column: span 12; }
+      .skills-bento { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .hero { padding: 56px 0 36px; }
+    }
+    @media (max-width: 560px) {
+      .skills-bento { grid-template-columns: 1fr; }
+      .hero-main { padding: 28px; }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="container nav-inner">
-      <div class="logo">Karthik Nagaraj Naik<span>.</span></div>
+  <div class="ambient-glow"></div>
+
+  <div class="nav-wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-badge">KN</div>
+        Karthik Nagaraj Naik
+      </div>
       <div class="nav-links">
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#certifications">Certifications</a>
         <a href="#contact">Contact</a>
       </div>
-    </div>
-  </nav>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </nav>
+  </div>
 
   <main class="container">
 
-    <!-- HERO -->
+    <!-- HERO BENTO -->
     <header class="hero">
-      <div class="availability">
-        <span class="dot"></span> Open to Data Analyst Roles • Bengaluru, India
+      <div class="hero-main">
+        <div>
+          <div class="status-chip"><span class="pulse"></span> Open to Data Analyst Roles • Bengaluru</div>
+          <h1>Turning complex datasets into <span class="grad">clear business decisions.</span></h1>
+          <p>
+            I'm <strong>Karthik Nagaraj Naik</strong>, a Computer Science Engineering student specializing in
+            <strong>SQL, Python, Power BI, Tableau, and Excel</strong>. I build end-to-end analytics pipelines
+            and executive dashboards that quantify churn risk and surface revenue insights.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
+          <!-- Add your Resume PDF link here once compiled -->
+          <a href="#" class="btn btn-ghost" title="Resume link coming soon">Resume (Coming Soon)</a>
+          <a href="https://github.com/KaRtHiK-030" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+        </div>
       </div>
-      <h1>Data Analyst turning raw datasets into <span>clear business decisions.</span></h1>
-      <p>
-        I'm <strong>Karthik Nagaraj Naik</strong>, a Computer Science Engineering student specializing in
-        SQL, Python, Power BI, Tableau, and Excel. I build end-to-end analytics workflows and executive
-        dashboards that uncover churn drivers, revenue trends, and operational insights.
-      </p>
-      <div class="cta-row">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <!-- Add your compiled Resume PDF link here later -->
-        <a href="#" class="btn btn-secondary" title="Resume link coming soon">Resume (Soon)</a>
-        <a href="https://github.com/KaRtHiK-030" target="_blank" class="btn btn-secondary">GitHub ↗</a>
+
+      <!-- INTERACTIVE LIVE PREVIEW WIDGET -->
+      <div class="live-widget">
+        <div class="widget-top">
+          <span class="widget-title mono">LIVE_METRIC_VIEW</span>
+          <div class="widget-tabs">
+            <button class="w-tab active" onclick="switchWidget('churn', this)">Churn</button>
+            <button class="w-tab" onclick="switchWidget('retail', this)">Retail</button>
+            <button class="w-tab" onclick="switchWidget('layoffs', this)">Layoffs</button>
+          </div>
+        </div>
+
+        <div class="w-kpi-row">
+          <div class="w-kpi">
+            <div class="w-kpi-lbl" id="w-k1-lbl">Monthly Risk</div>
+            <div class="w-kpi-val" id="w-k1-val" style="color: var(--accent);">$139,131</div>
+          </div>
+          <div class="w-kpi">
+            <div class="w-kpi-lbl" id="w-k2-lbl">Churn Rate</div>
+            <div class="w-kpi-val" id="w-k2-val" style="color: var(--green);">26.5%</div>
+          </div>
+        </div>
+
+        <div class="w-chart-box">
+          <div class="w-bars" id="w-bars"></div>
+        </div>
+
+        <div class="w-insight" id="w-insight">
+          <strong>Telecom Churn:</strong> Month-to-month contracts drive 42.7% churn across 7,043 analyzed customers.
+        </div>
       </div>
     </header>
 
-    <!-- STATS -->
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-val">3</div>
-        <div class="stat-lbl">Analytics Projects</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">7,043+</div>
-        <div class="stat-lbl">Records Cleaned &amp; Modeled</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">$139K/mo</div>
-        <div class="stat-lbl">Churn Risk Quantified</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">3</div>
-        <div class="stat-lbl">Verified Certifications</div>
-      </div>
-    </div>
-
     <!-- PROJECTS -->
-    <section id="projects">
-      <div class="sec-top">
+    <section id="projects" class="reveal">
+      <div class="sec-head">
         <div>
-          <h2>Featured Projects</h2>
-          <p>Click any project title to open its GitHub repository, SQL scripts, and documentation.</p>
+          <div class="eyebrow mono">// SELECTED WORK</div>
+          <h2>Featured Analytics Projects</h2>
         </div>
         <div class="filters">
-          <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
-          <button class="filter-btn" onclick="filterProjects('sql', this)">SQL</button>
-          <button class="filter-btn" onclick="filterProjects('powerbi', this)">Power BI</button>
-          <button class="filter-btn" onclick="filterProjects('python', this)">Python</button>
-          <button class="filter-btn" onclick="filterProjects('excel', this)">Excel</button>
+          <button class="f-btn active" onclick="filterProjects('all', this)">All</button>
+          <button class="f-btn" onclick="filterProjects('sql', this)">SQL</button>
+          <button class="f-btn" onclick="filterProjects('powerbi', this)">Power BI</button>
+          <button class="f-btn" onclick="filterProjects('python', this)">Python</button>
+          <button class="f-btn" onclick="filterProjects('excel', this)">Excel</button>
         </div>
       </div>
 
       <div class="projects-grid">
 
-        <!-- Project 1 -->
-        <article class="card" data-tools="python sql powerbi">
-          <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" class="preview">
+        <!-- Featured Project 1 (Full Width) -->
+        <article class="spotlight p-card featured" data-tools="python sql powerbi">
+          <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" class="p-media">
             <img
               src="https://raw.githubusercontent.com/KaRtHiK-030/telecom-churn-sql-powerbi/main/screenshots/churn_dashboard.png"
               alt="Telecom Customer Churn Power BI Dashboard"
             />
           </a>
-          <div class="card-body">
-            <h3>
-              <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">
-                Telecom Customer Churn Analysis ↗
-              </a>
-            </h3>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
+          <div class="p-body">
+            <div>
+              <div class="p-tags">
+                <span class="p-tag">Python (Pandas)</span>
+                <span class="p-tag">MySQL</span>
+                <span class="p-tag">Power BI</span>
+                <span class="p-tag">DAX</span>
+              </div>
+              <h3>
+                <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">
+                  Telecom Customer Churn Analysis ↗
+                </a>
+              </h3>
+              <p>
+                Built an end-to-end churn pipeline across 7,043 customer records. Cleaned missing billing values and engineered
+                tenure cohorts in Python, quantified churn drivers in MySQL, and designed an interactive Power BI dashboard
+                with custom DAX measures.
+              </p>
+              <div class="p-metrics">
+                <div class="p-metric"><strong>$139,131</strong><span>Monthly Revenue at Risk</span></div>
+                <div class="p-metric"><strong>42.7%</strong><span>Month-to-Month Churn</span></div>
+                <div class="p-metric"><strong>47.4%</strong><span>0–1 Yr Tenure Churn</span></div>
+              </div>
             </div>
-            <p>
-              End-to-end churn pipeline across 7,043 customer records. Cleaned billing values and engineered
-              tenure cohorts in Python, quantified churn segments in MySQL, and built an executive Power BI dashboard.
-            </p>
-            <div class="metrics">
-              <span>26.5% Churn</span>
-              <span>$139,131/mo Risk</span>
-              <span>42.7% M2M Churn</span>
-            </div>
+            <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" class="p-link">
+              Inspect Repository &amp; Dashboard →
+            </a>
           </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="card" data-tools="excel powerbi">
-          <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" class="preview">
-            <div class="mini-chart">
-              <div class="mini-chart-title mono">REVENUE_BY_HOUR • RETAIL DASHBOARD</div>
-              <div class="bars">
-                <div class="bar" style="height: 38%;"></div>
-                <div class="bar" style="height: 62%;"></div>
-                <div class="bar hi" style="height: 92%;"></div>
-                <div class="bar hi" style="height: 100%;"></div>
-                <div class="bar" style="height: 74%;"></div>
-                <div class="bar" style="height: 55%;"></div>
-                <div class="bar" style="height: 44%;"></div>
-              </div>
+        <article class="spotlight p-card half" data-tools="excel powerbi">
+          <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" class="p-media">
+            <div class="code-canvas mono">
+              <div style="color: var(--accent); margin-bottom: 12px;">// RETAIL_DASHBOARD_METRICS</div>
+              <div><span class="kw">KPI_1:</span> Total Revenue &amp; Order Volume</div>
+              <div><span class="kw">KPI_2:</span> Peak Ordering Hours (8 AM – 10 AM)</div>
+              <div><span class="kw">SLICERS:</span> <span class="str">Astoria | Hell's Kitchen | Lower Manhattan</span></div>
+              <div style="margin-top: 14px; color: var(--green);">✓ Dynamic Pivot Tables &amp; Category Breakdown</div>
             </div>
           </a>
-          <div class="card-body">
-            <h3>
-              <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">
-                Retail Coffee Shop Sales Dashboard ↗
-              </a>
-            </h3>
-            <div class="tags">
-              <span class="tag">Excel</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">Pivot Tables</span>
+          <div class="p-body">
+            <div>
+              <div class="p-tags">
+                <span class="p-tag">Excel</span>
+                <span class="p-tag">Power BI</span>
+                <span class="p-tag">Pivot Tables</span>
+              </div>
+              <h3>
+                <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">
+                  Retail Coffee Shop Sales Dashboard ↗
+                </a>
+              </h3>
+              <p>
+                Interactive retail sales dashboard tracking monthly revenue trends, peak ordering hours,
+                day-of-week performance, and product category contributions across three store locations.
+              </p>
             </div>
-            <p>
-              Interactive sales dashboard tracking monthly revenue trends, peak ordering hours, day-of-week volume,
-              and product category performance across multiple store locations.
-            </p>
-            <div class="metrics">
-              <span>Dynamic KPIs</span>
-              <span>3 Store Slicers</span>
-              <span>Hourly Trends</span>
-            </div>
+            <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" class="p-link">
+              View Repository →
+            </a>
           </div>
         </article>
 
         <!-- Project 3 -->
-        <article class="card" data-tools="sql">
-          <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" class="preview">
-            <div class="sql-preview mono">
-              <span class="kw">WITH</span> rolling_totals <span class="kw">AS</span> (<br>
-              &nbsp;&nbsp;<span class="kw">SELECT</span> <span class="fn">SUBSTRING</span>(date, 1, 7) <span class="kw">AS</span> month,<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">SUM</span>(total_laid_off) <span class="kw">AS</span> laid_off<br>
+        <article class="spotlight p-card half" data-tools="sql">
+          <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" class="p-media">
+            <div class="code-canvas mono">
+              <span class="kw">WITH</span> rolling_total <span class="kw">AS</span> (<br>
+              &nbsp;&nbsp;<span class="kw">SELECT</span> <span class="fn">SUBSTRING</span>(`date`, 1, 7) <span class="kw">AS</span> `month`,<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">SUM</span>(total_laid_off) <span class="kw">AS</span> total_off<br>
               &nbsp;&nbsp;<span class="kw">FROM</span> layoffs_staging2<br>
               &nbsp;&nbsp;<span class="kw">GROUP BY</span> 1<br>
               )<br>
-              <span class="kw">SELECT</span> month, <span class="fn">SUM</span>(laid_off) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> month)...
+              <span class="kw">SELECT</span> `month`, <span class="fn">SUM</span>(total_off) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> `month`)<br>
+              <span class="kw">FROM</span> rolling_total;
             </div>
           </a>
-          <div class="card-body">
-            <h3>
-              <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">
-                Global Tech Layoffs — SQL Cleaning &amp; EDA ↗
-              </a>
-            </h3>
-            <div class="tags">
-              <span class="tag">MySQL</span>
-              <span class="tag">Data Cleaning</span>
-              <span class="tag">Window Functions</span>
+          <div class="p-body">
+            <div>
+              <div class="p-tags">
+                <span class="p-tag">MySQL</span>
+                <span class="p-tag">Data Cleaning</span>
+                <span class="p-tag">Window Functions</span>
+              </div>
+              <h3>
+                <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">
+                  Global Tech Layoffs — SQL Cleaning &amp; EDA ↗
+                </a>
+              </h3>
+              <p>
+                Cleaned and standardized a multi-year global tech layoffs dataset by removing duplicates, handling nulls,
+                and uncovering rolling monthly layoff trends using CTEs and window functions.
+              </p>
             </div>
-            <p>
-              Cleaned and standardized a multi-year global tech layoffs dataset by removing duplicates, handling nulls,
-              and normalizing industry and location fields prior to exploratory SQL analysis.
-            </p>
-            <div class="metrics">
-              <span>CTEs</span>
-              <span>Rolling Totals</span>
-              <span>Industry Rankings</span>
-            </div>
+            <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" class="p-link">
+              View SQL Scripts →
+            </a>
           </div>
         </article>
 
@@ -396,126 +543,226 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills">
-      <div class="sec-top">
+    <section id="skills" class="reveal">
+      <div class="sec-head">
         <div>
-          <h2>Technical Skills</h2>
-          <p>Core analytics, visualization, and cloud data stack.</p>
+          <div class="eyebrow mono">// CAPABILITIES</div>
+          <h2>Technical Stack</h2>
         </div>
       </div>
-      <div class="skills-grid">
-        <div class="skill-group">
+      <div class="skills-bento">
+        <div class="spotlight s-card">
+          <div class="s-icon mono">SQL</div>
           <h3>Programming &amp; Querying</h3>
-          <ul>
-            <li>SQL (MySQL, Google BigQuery)</li>
-            <li>Python (Pandas, NumPy, Matplotlib)</li>
-            <li>R</li>
-          </ul>
+          <div class="s-list">
+            <span class="s-pill">MySQL</span>
+            <span class="s-pill">BigQuery</span>
+            <span class="s-pill">Python</span>
+            <span class="s-pill">Pandas</span>
+            <span class="s-pill">NumPy</span>
+            <span class="s-pill">Matplotlib</span>
+            <span class="s-pill">R</span>
+          </div>
         </div>
-        <div class="skill-group">
+        <div class="spotlight s-card">
+          <div class="s-icon mono">BI</div>
           <h3>BI &amp; Visualization</h3>
-          <ul>
-            <li>Power BI (DAX, Power Query)</li>
-            <li>Tableau</li>
-            <li>Excel (Pivot Tables, XLOOKUP)</li>
-          </ul>
+          <div class="s-list">
+            <span class="s-pill">Power BI</span>
+            <span class="s-pill">DAX</span>
+            <span class="s-pill">Power Query</span>
+            <span class="s-pill">Tableau</span>
+            <span class="s-pill">Excel</span>
+            <span class="s-pill">Pivot Tables</span>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Cloud &amp; Data Platforms</h3>
-          <ul>
-            <li>Microsoft Azure</li>
-            <li>AWS</li>
-            <li>Databricks</li>
-          </ul>
+        <div class="spotlight s-card">
+          <div class="s-icon mono">CLD</div>
+          <h3>Cloud &amp; Platforms</h3>
+          <div class="s-list">
+            <span class="s-pill">Microsoft Azure</span>
+            <span class="s-pill">AWS</span>
+            <span class="s-pill">Databricks</span>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Workflow &amp; Concepts</h3>
-          <ul>
-            <li>Data Cleaning &amp; EDA</li>
-            <li>Data Fundamentals</li>
-            <li>Git, GitHub &amp; VS Code</li>
-          </ul>
+        <div class="spotlight s-card">
+          <div class="s-icon mono">EDA</div>
+          <h3>Core Analytics</h3>
+          <div class="s-list">
+            <span class="s-pill">Data Cleaning</span>
+            <span class="s-pill">EDA</span>
+            <span class="s-pill">Data Modeling</span>
+            <span class="s-pill">Git &amp; GitHub</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CERTIFICATIONS -->
-    <section id="certifications">
-      <div class="sec-top">
+    <section id="certifications" class="reveal">
+      <div class="sec-head">
         <div>
+          <div class="eyebrow mono">// CREDENTIALS</div>
           <h2>Certifications &amp; Achievements</h2>
-          <p>Verified credentials and practical job simulations.</p>
         </div>
       </div>
       <div class="cert-grid">
 
-        <div class="cert-card">
+        <div class="spotlight c-card">
           <div>
-            <div class="cert-issuer">One Roadmap • Dec 30, 2026</div>
+            <div class="c-top">
+              <span class="c-issuer">One Roadmap</span>
+              <span class="c-date mono">Dec 30, 2026</span>
+            </div>
             <h3>Data Analyst Skill Certification</h3>
-            <p>Passed the One Roadmap Data Analyst Skill Certification Test covering SQL, Excel, Power BI, and core analytics.</p>
+            <p>Passed the One Roadmap Data Analyst Skill Certification Test validating SQL, Excel, Power BI, and analytics fundamentals.</p>
           </div>
-          <div class="cert-foot">
+          <div class="c-foot">
             <span class="mono">CERT-71DEAC45</span>
-            <a class="cert-link" href="https://www.oneroadmap.io/skills/da/certificate/CERT-71DEAC45" target="_blank">Verify ↗</a>
+            <a class="verify-pill" href="https://www.oneroadmap.io/skills/da/certificate/CERT-71DEAC45" target="_blank">Verify ↗</a>
           </div>
         </div>
 
-        <div class="cert-card">
+        <div class="spotlight c-card">
           <div>
-            <div class="cert-issuer">Deloitte (Forage) • Dec 31, 2026</div>
+            <div class="c-top">
+              <span class="c-issuer">Deloitte (Forage)</span>
+              <span class="c-date mono">Dec 31, 2026</span>
+            </div>
             <h3>Data Analytics Job Simulation</h3>
-            <p>Completed practical tasks in Data Analysis (Tableau telemetry dashboarding) and Forensic Technology (Excel pay-equality classification).</p>
+            <p>Completed practical industry tasks in Data Analysis (Tableau telemetry dashboarding) and Forensic Technology (Excel pay-equality classification).</p>
           </div>
-          <div class="cert-foot">
-            <span class="mono">Code: 9ne7RyesTYjmWsQ3Z</span>
-            <span style="color: var(--green); font-weight: 600;">Verified</span>
+          <div class="c-foot">
+            <span class="mono">9ne7RyesTYjmWsQ3Z</span>
+            <span class="verify-pill">Verified</span>
           </div>
         </div>
 
-        <div class="cert-card">
+        <div class="spotlight c-card">
           <div>
-            <div class="cert-issuer">Kaggle Learn • Dec 31, 2026</div>
+            <div class="c-top">
+              <span class="c-issuer">Kaggle Learn</span>
+              <span class="c-date mono">Dec 31, 2026</span>
+            </div>
             <h3>Intro to SQL</h3>
-            <p>Completed hands-on SQL and Google BigQuery exercises covering aggregations, filtering, joins, and analytical queries.</p>
+            <p>Completed hands-on SQL and Google BigQuery exercises covering aggregations, filtering, joins, and analytical querying.</p>
           </div>
-          <div class="cert-foot">
+          <div class="c-foot">
             <span class="mono">SQL &amp; BigQuery</span>
-            <span style="color: var(--green); font-weight: 600;">Completed</span>
+            <span class="verify-pill">Completed</span>
           </div>
         </div>
 
       </div>
     </section>
 
-  </main>
-
-  <footer id="contact">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <h3>Karthik Nagaraj Naik</h3>
-          <p>Bengaluru, India • Open to Data Analyst &amp; BI Opportunities</p>
-        </div>
-        <div class="contact-links">
-          <a class="contact-pill" href="mailto:karthiknknaik297@gmail.com">karthiknknaik297@gmail.com</a>
-          <a class="contact-pill" href="tel:+917829435689">+91 78294 35689</a>
-          <a class="contact-pill" href="https://github.com/KaRtHiK-030" target="_blank">GitHub ↗</a>
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="cta-box">
+        <h2>Let's Work Together</h2>
+        <p>Available for Data Analyst, Business Analyst, and BI opportunities in Bengaluru or Remote.</p>
+        <div class="contact-row">
+          <a class="c-pill" href="mailto:karthiknknaik297@gmail.com">karthiknknaik297@gmail.com</a>
+          <a class="c-pill" href="tel:+917829435689">+91 78294 35689</a>
+          <a class="c-pill" href="https://github.com/KaRtHiK-030" target="_blank">GitHub ↗</a>
         </div>
       </div>
-      <div class="copy">© 2026 Karthik Nagaraj Naik</div>
-    </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Karthik Nagaraj Naik • Bengaluru, India
   </footer>
 
   <script>
+    // Interactive Hero Widget Data
+    const widgetData = {
+      churn: {
+        k1Lbl: 'Monthly Risk', k1Val: '$139,131',
+        k2Lbl: 'Churn Rate', k2Val: '26.5%',
+        bars: [
+          { lbl: 'M2M', h: 95, peak: true },
+          { lbl: '1-Yr', h: 32 },
+          { lbl: '2-Yr', h: 12 },
+          { lbl: '0-1Y', h: 100, peak: true },
+          { lbl: 'E-Chk', h: 88 }
+        ],
+        insight: '<strong>Telecom Churn:</strong> Month-to-month contracts drive 42.7% churn across 7,043 analyzed customers.'
+      },
+      retail: {
+        k1Lbl: 'Locations', k1Val: '3 Stores',
+        k2Lbl: 'Peak Window', k2Val: '8–10 AM',
+        bars: [
+          { lbl: '7AM', h: 40 },
+          { lbl: '8AM', h: 85, peak: true },
+          { lbl: '9AM', h: 100, peak: true },
+          { lbl: '10AM', h: 78 },
+          { lbl: '12PM', h: 52 }
+        ],
+        insight: '<strong>Coffee Shop Sales:</strong> Dynamic KPIs & store slicers isolate morning rush revenue across 3 NYC locations.'
+      },
+      layoffs: {
+        k1Lbl: 'SQL Engine', k1Val: 'MySQL',
+        k2Lbl: 'Techniques', k2Val: 'CTEs + Win',
+        bars: [
+          { lbl: '2020', h: 48 },
+          { lbl: '2021', h: 22 },
+          { lbl: '2022', h: 82, peak: true },
+          { lbl: '2023', h: 100, peak: true },
+          { lbl: 'Top', h: 65 }
+        ],
+        insight: '<strong>Global Layoffs EDA:</strong> Deduplicated multi-year records and computed rolling monthly totals via window functions.'
+      }
+    };
+
+    function switchWidget(key, btn) {
+      document.querySelectorAll('.w-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = widgetData[key];
+      document.getElementById('w-k1-lbl').textContent = d.k1Lbl;
+      document.getElementById('w-k1-val').textContent = d.k1Val;
+      document.getElementById('w-k2-lbl').textContent = d.k2Lbl;
+      document.getElementById('w-k2-val').textContent = d.k2Val;
+      document.getElementById('w-insight').innerHTML = d.insight;
+
+      const barsEl = document.getElementById('w-bars');
+      barsEl.innerHTML = d.bars.map(b => `
+        <div class="w-bar-col">
+          <div class="w-bar ${b.peak ? 'peak' : ''}" style="height: ${b.h}%;"></div>
+          <span class="w-bar-lbl mono">${b.lbl}</span>
+        </div>
+      `).join('');
+    }
+    switchWidget('churn');
+
+    // Mouse-tracking spotlight on cards
+    document.querySelectorAll('.spotlight').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Project Filter
     function filterProjects(tool, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.card').forEach(card => {
+      document.querySelectorAll('.p-card').forEach(card => {
         const tools = card.getAttribute('data-tools');
-        card.style.display = (tool === 'all' || tools.includes(tool)) ? 'flex' : 'none';
+        const show = (tool === 'all' || tools.includes(tool));
+        card.style.display = show ? (card.classList.contains('featured') && window.innerWidth > 960 ? 'grid' : 'flex') : 'none';
       });
     }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 
 </body>
