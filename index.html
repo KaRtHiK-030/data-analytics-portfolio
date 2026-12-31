@@ -196,4 +196,643 @@
     .w-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
     .w-bar {
       width: 100%; border-radius: 6px 6px 2px 2px;
+<<<<<<< HEAD
       background
+=======
+      background: linear-gradient(180deg, var(--gold), rgba(245, 158, 11, 0.16));
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .w-bar.peak { background: linear-gradient(180deg, var(--emerald), rgba(16, 185, 129, 0.18)); }
+    .w-bar-lbl { font-size: 0.68rem; color: var(--muted); }
+
+    .w-insight {
+      font-size: 0.82rem; color: #e4e4e7;
+      background: var(--gold-soft); border-left: 3px solid var(--gold);
+      padding: 10px 12px; border-radius: 0 10px 10px 0;
+    }
+
+    /* Spotlight Card Effect */
+    .spotlight {
+      position: relative; overflow: hidden;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px; transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .spotlight::before {
+      content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s;
+      background: radial-gradient(450px circle at var(--x, 50%) var(--y, 50%), rgba(245, 158, 11, 0.11), transparent 45%);
+      pointer-events: none;
+    }
+    .spotlight:hover::before { opacity: 1; }
+    .spotlight:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 32px;
+    }
+    .eyebrow {
+      font-size: 0.76rem; color: var(--gold); letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 600; margin-bottom: 6px;
+    }
+    .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+
+    /* Filter Pills */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: 0.18s; font-family: inherit;
+    }
+    .f-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+    .f-btn.active { background: var(--gold); color: #09090b; border-color: var(--gold); }
+
+    /* Projects Bento Grid */
+    .projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+    .p-card { display: flex; flex-direction: column; }
+    .p-card.featured { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 1fr; }
+    .p-card.half { grid-column: span 6; }
+
+    .p-media {
+      background: #0c0c10; border-bottom: 1px solid var(--border);
+      overflow: hidden; position: relative; min-height: 240px; display: block;
+    }
+    .p-card.featured .p-media { border-bottom: none; border-right: 1px solid var(--border); min-height: 320px; }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.45s ease; display: block; }
+    .p-card:hover .p-media img { transform: scale(1.03); }
+
+    .code-canvas {
+      height: 100%; padding: 24px; font-size: 0.78rem; line-height: 1.7; color: #a1a1aa;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.09), transparent 55%), #0c0c10;
+    }
+    .kw { color: #fbbf24; } .fn { color: #34d399; } .str { color: #f8fafc; }
+
+    .p-body { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .p-tag {
+      font-size: 0.74rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--gold-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    .p-body h3 { font-size: 1.35rem; margin-bottom: 10px; line-height: 1.25; }
+    .p-body h3 a:hover { color: var(--gold); }
+    .p-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+
+    .p-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .p-metric {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.78rem;
+    }
+    .p-metric strong { display: block; color: var(--text); font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif; }
+    .p-metric span { color: var(--muted); }
+
+    .p-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.88rem; color: var(--gold); }
+    .p-link:hover { gap: 10px; }
+
+    /* Skills Bento */
+    .skills-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .s-card { padding: 24px; }
+    .s-icon {
+      width: 38px; height: 38px; border-radius: 10px; margin-bottom: 16px;
+      background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.28);
+      display: grid; place-items: center; color: var(--gold); font-weight: 700; font-size: 0.88rem;
+    }
+    .s-card h3 { font-size: 1.02rem; margin-bottom: 12px; }
+    .s-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .s-pill {
+      font-size: 0.78rem; color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 7px;
+    }
+
+    /* Certifications */
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .c-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .c-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .c-issuer { font-size: 0.76rem; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.06em; }
+    .c-date { font-size: 0.74rem; color: var(--muted); }
+    .c-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .c-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+    .c-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--muted);
+    }
+    .verify-pill {
+      color: #34d399; background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 11px; border-radius: 999px; font-weight: 600;
+    }
+    .verify-pill:hover { background: var(--emerald); color: #09090b; }
+
+    /* Contact CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 48px 32px; text-align: center; backdrop-filter: blur(12px);
+    }
+    .cta-box h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 540px; margin: 0 auto 28px; }
+    .contact-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .c-pill {
+      background: rgba(9, 9, 11, 0.78); border: 1px solid var(--border);
+      padding: 11px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 500;
+      transition: 0.2s;
+    }
+    .c-pill:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    footer { text-align: center; padding: 36px 0 44px; color: #71717a; font-size: 0.82rem; }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .p-card.featured { grid-template-columns: 1fr; }
+      .p-card.featured .p-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 220px; }
+      .p-card.half { grid-column: span 12; }
+      .skills-bento { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .skills-bento { grid-template-columns: 1fr; }
+      .hero-main { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ROLE-SPECIFIC FLOATING DATA LOGOS BACKGROUND -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+
+    <!-- Power BI Style Bar Chart Logo -->
+    <svg class="float-logo l1" viewBox="0 0 64 64" fill="currentColor">
+      <rect x="8" y="34" width="10" height="22" rx="2"/>
+      <rect x="26" y="22" width="10" height="34" rx="2"/>
+      <rect x="44" y="10" width="10" height="46" rx="2"/>
+    </svg>
+
+    <!-- SQL Database Cylinder Logo -->
+    <svg class="float-logo green l2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+      <ellipse cx="32" cy="14" rx="20" ry="7"/>
+      <path d="M12 14v36c0 3.9 9 7 20 7s20-3.1 20-7V14"/>
+      <path d="M12 26c0 3.9 9 7 20 7s20-3.1 20-7"/>
+      <path d="M12 38c0 3.9 9 7 20 7s20-3.1 20-7"/>
+    </svg>
+
+    <!-- Excel Spreadsheet Grid Logo -->
+    <svg class="float-logo green l3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+      <rect x="8" y="10" width="48" height="44" rx="4"/>
+      <line x1="8" y1="22" x2="56" y2="22"/>
+      <line x1="8" y1="34" x2="56" y2="34"/>
+      <line x1="8" y1="44" x2="56" y2="44"/>
+      <line x1="24" y1="10" x2="24" y2="54"/>
+      <line x1="40" y1="10" x2="40" y2="54"/>
+    </svg>
+
+    <!-- Analytics Trendline & Nodes Logo -->
+    <svg class="float-logo l4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+      <polyline points="8,48 22,34 34,40 54,16"/>
+      <circle cx="8" cy="48" r="3.5" fill="currentColor"/>
+      <circle cx="22" cy="34" r="3.5" fill="currentColor"/>
+      <circle cx="34" cy="40" r="3.5" fill="currentColor"/>
+      <circle cx="54" cy="16" r="3.5" fill="currentColor"/>
+    </svg>
+
+    <!-- Pie / Donut Chart Logo -->
+    <svg class="float-logo l5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5">
+      <circle cx="32" cy="32" r="22" stroke-dasharray="95 45"/>
+      <path d="M32 32V10M32 32l18 12"/>
+    </svg>
+
+    <!-- Python / Code Brackets Logo -->
+    <svg class="float-logo green l6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5">
+      <polyline points="22,18 10,32 22,46"/>
+      <polyline points="42,18 54,32 42,46"/>
+      <line x1="36" y1="14" x2="28" y2="50"/>
+    </svg>
+  </div>
+
+  <div class="nav-wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-badge">KN</div>
+        Karthik Nagaraj Naik
+      </div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </nav>
+  </div>
+
+  <main class="container">
+
+    <!-- HERO BENTO -->
+    <header class="hero">
+      <div class="hero-main">
+        <div>
+          <div class="status-chip"><span class="pulse"></span> Open to Data Analyst Roles • Bengaluru</div>
+          <h1>Turning complex datasets into <span class="grad">clear business decisions.</span></h1>
+          <p>
+            I'm <strong>Karthik Nagaraj Naik</strong>, a Computer Science Engineering student specializing in
+            <strong>SQL, Python, Power BI, Tableau, and Excel</strong>. I build end-to-end analytics pipelines
+            and executive dashboards that quantify churn risk and surface revenue insights.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
+          <a href="https://github.com/KaRtHiK-030/data-analytics-hub/blob/main/Karthik_Resume_Data_.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Resume ↗</a>
+          <a href="https://github.com/KaRtHiK-030/data-analytics-hub" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE PREVIEW WIDGET -->
+      <div class="live-widget">
+        <div class="widget-top">
+          <span class="widget-title mono">LIVE_METRIC_VIEW</span>
+          <div class="widget-tabs">
+            <button class="w-tab active" onclick="switchWidget('churn', this)">Churn</button>
+            <button class="w-tab" onclick="switchWidget('retail', this)">Retail</button>
+            <button class="w-tab" onclick="switchWidget('layoffs', this)">Layoffs</button>
+          </div>
+        </div>
+
+        <div class="w-kpi-row">
+          <div class="w-kpi">
+            <div class="w-kpi-lbl" id="w-k1-lbl">Monthly Risk</div>
+            <div class="w-kpi-val" id="w-k1-val" style="color: var(--gold);">$139,131</div>
+          </div>
+          <div class="w-kpi">
+            <div class="w-kpi-lbl" id="w-k2-lbl">Churn Rate</div>
+            <div class="w-kpi-val" id="w-k2-val" style="color: var(--emerald);">26.5%</div>
+          </div>
+        </div>
+
+        <div class="w-chart-box">
+          <div class="w-bars" id="w-bars"></div>
+        </div>
+
+        <div class="w-insight" id="w-insight">
+          <strong>Telecom Churn:</strong> Month-to-month contracts drive 42.7% churn across 7,043 analyzed customers.
+        </div>
+      </div>
+    </header>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">// SELECTED WORK</div>
+          <h2>Featured Analytics Projects</h2>
+        </div>
+        <div class="filters">
+          <button class="f-btn active" onclick="filterProjects('all', this)">All</button>
+          <button class="f-btn" onclick="filterProjects('sql', this)">SQL</button>
+          <button class="f-btn" onclick="filterProjects('powerbi', this)">Power BI</button>
+          <button class="f-btn" onclick="filterProjects('python', this)">Python</button>
+          <button class="f-btn" onclick="filterProjects('excel', this)">Excel</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Featured Project 1 -->
+        <article class="spotlight p-card featured" data-tools="python sql powerbi">
+          <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" rel="noopener noreferrer" class="p-media">
+            <img
+              src="https://raw.githubusercontent.com/KaRtHiK-030/telecom-churn-sql-powerbi/main/screenshots/churn_dashboard.png"
+              alt="Telecom Customer Churn Power BI Dashboard"
+            />
+          </a>
+          <div class="p-body">
+            <div>
+              <div class="p-tags">
+                <span class="p-tag">Python (Pandas)</span>
+                <span class="p-tag">MySQL</span>
+                <span class="p-tag">Power BI</span>
+                <span class="p-tag">DAX</span>
+              </div>
+              <h3>
+                <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" rel="noopener noreferrer">
+                  Telecom Customer Churn Analysis ↗
+                </a>
+              </h3>
+              <p>
+                Built an end-to-end churn pipeline across 7,043 customer records. Cleaned missing billing values and engineered
+                tenure cohorts in Python, quantified churn drivers in MySQL, and designed an interactive Power BI dashboard
+                with custom DAX measures.
+              </p>
+              <div class="p-metrics">
+                <div class="p-metric"><strong>$139,131</strong><span>Monthly Revenue at Risk</span></div>
+                <div class="p-metric"><strong>42.7%</strong><span>Month-to-Month Churn</span></div>
+                <div class="p-metric"><strong>47.4%</strong><span>0–1 Yr Tenure Churn</span></div>
+              </div>
+            </div>
+            <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank" rel="noopener noreferrer" class="p-link">
+              Inspect Repository &amp; Dashboard →
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="spotlight p-card half" data-tools="excel powerbi">
+          <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" rel="noopener noreferrer" class="p-media">
+            <div class="code-canvas mono">
+              <div style="color: var(--gold); margin-bottom: 12px;">// RETAIL_DASHBOARD_METRICS</div>
+              <div><span class="kw">KPI_1:</span> Total Revenue &amp; Order Volume</div>
+              <div><span class="kw">KPI_2:</span> Peak Ordering Hours (8 AM – 10 AM)</div>
+              <div><span class="kw">SLICERS:</span> <span class="str">Astoria | Hell's Kitchen | Lower Manhattan</span></div>
+              <div style="margin-top: 14px; color: var(--emerald);">✓ Dynamic Pivot Tables &amp; Category Breakdown</div>
+            </div>
+          </a>
+          <div class="p-body">
+            <div>
+              <div class="p-tags">
+                <span class="p-tag">Excel</span>
+                <span class="p-tag">Power BI</span>
+                <span class="p-tag">Pivot Tables</span>
+              </div>
+              <h3>
+                <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" rel="noopener noreferrer">
+                  Retail Coffee Shop Sales Dashboard ↗
+                </a>
+              </h3>
+              <p>
+                Interactive retail sales dashboard tracking monthly revenue trends, peak ordering hours,
+                day-of-week performance, and product category contributions across three store locations.
+              </p>
+            </div>
+            <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" rel="noopener noreferrer" class="p-link">
+              View Repository →
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="spotlight p-card half" data-tools="sql">
+          <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" rel="noopener noreferrer" class="p-media">
+            <div class="code-canvas mono">
+              <span class="kw">WITH</span> rolling_total <span class="kw">AS</span> (<br>
+              &nbsp;&nbsp;<span class="kw">SELECT</span> <span class="fn">SUBSTRING</span>(`date`, 1, 7) <span class="kw">AS</span> `month`,<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">SUM</span>(total_laid_off) <span class="kw">AS</span> total_off<br>
+              &nbsp;&nbsp;<span class="kw">FROM</span> layoffs_staging2<br>
+              &nbsp;&nbsp;<span class="kw">GROUP BY</span> 1<br>
+              )<br>
+              <span class="kw">SELECT</span> `month`, <span class="fn">SUM</span>(total_off) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> `month`)<br>
+              <span class="kw">FROM</span> rolling_total;
+            </div>
+          </a>
+          <div class="p-body">
+            <div>
+              <div class="p-tags">
+                <span class="p-tag">MySQL</span>
+                <span class="p-tag">Data Cleaning</span>
+                <span class="p-tag">Window Functions</span>
+              </div>
+              <h3>
+                <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" rel="noopener noreferrer">
+                  Global Tech Layoffs — SQL Cleaning &amp; EDA ↗
+                </a>
+              </h3>
+              <p>
+                Cleaned and standardized a multi-year global tech layoffs dataset by removing duplicates, handling nulls,
+                and uncovering rolling monthly layoff trends using CTEs and window functions.
+              </p>
+            </div>
+            <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" rel="noopener noreferrer" class="p-link">
+              View SQL Scripts →
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">// CAPABILITIES</div>
+          <h2>Technical Stack</h2>
+        </div>
+      </div>
+      <div class="skills-bento">
+        <div class="spotlight s-card">
+          <div class="s-icon mono">SQL</div>
+          <h3>Programming &amp; Querying</h3>
+          <div class="s-list">
+            <span class="s-pill">MySQL</span>
+            <span class="s-pill">BigQuery</span>
+            <span class="s-pill">Python</span>
+            <span class="s-pill">Pandas</span>
+            <span class="s-pill">NumPy</span>
+            <span class="s-pill">Matplotlib</span>
+            <span class="s-pill">R</span>
+          </div>
+        </div>
+        <div class="spotlight s-card">
+          <div class="s-icon mono">BI</div>
+          <h3>BI &amp; Visualization</h3>
+          <div class="s-list">
+            <span class="s-pill">Power BI</span>
+            <span class="s-pill">DAX</span>
+            <span class="s-pill">Power Query</span>
+            <span class="s-pill">Tableau</span>
+            <span class="s-pill">Excel</span>
+            <span class="s-pill">Pivot Tables</span>
+          </div>
+        </div>
+        <div class="spotlight s-card">
+          <div class="s-icon mono">CLD</div>
+          <h3>Cloud &amp; Platforms</h3>
+          <div class="s-list">
+            <span class="s-pill">Microsoft Azure</span>
+            <span class="s-pill">AWS</span>
+            <span class="s-pill">Databricks</span>
+          </div>
+        </div>
+        <div class="spotlight s-card">
+          <div class="s-icon mono">EDA</div>
+          <h3>Core Analytics</h3>
+          <div class="s-list">
+            <span class="s-pill">Data Cleaning</span>
+            <span class="s-pill">EDA</span>
+            <span class="s-pill">Data Modeling</span>
+            <span class="s-pill">Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">// CREDENTIALS</div>
+          <h2>Certifications &amp; Achievements</h2>
+        </div>
+      </div>
+      <div class="cert-grid">
+
+        <div class="spotlight c-card">
+          <div>
+            <div class="c-top">
+              <span class="c-issuer">One Roadmap</span>
+              <span class="c-date mono">Dec 30, 2026</span>
+            </div>
+            <h3>Data Analyst Skill Certification</h3>
+            <p>Passed the One Roadmap Data Analyst Skill Certification Test validating SQL, Excel, Power BI, and analytics fundamentals.</p>
+          </div>
+          <div class="c-foot">
+            <span class="mono">CERT-71DEAC45</span>
+            <a class="verify-pill" href="https://www.oneroadmap.io/skills/da/certificate/CERT-71DEAC45" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="spotlight c-card">
+          <div>
+            <div class="c-top">
+              <span class="c-issuer">Deloitte (Forage)</span>
+              <span class="c-date mono">Dec 31, 2026</span>
+            </div>
+            <h3>Data Analytics Job Simulation</h3>
+            <p>Completed practical industry tasks in Data Analysis (Tableau telemetry dashboarding) and Forensic Technology (Excel pay-equality classification).</p>
+          </div>
+          <div class="c-foot">
+            <span class="mono">9ne7RyesTYjmWsQ3Z</span>
+            <span class="verify-pill">Verified</span>
+          </div>
+        </div>
+
+        <div class="spotlight c-card">
+          <div>
+            <div class="c-top">
+              <span class="c-issuer">Kaggle Learn</span>
+              <span class="c-date mono">Dec 31, 2026</span>
+            </div>
+            <h3>Intro to SQL</h3>
+            <p>Completed hands-on SQL and Google BigQuery exercises covering aggregations, filtering, joins, and analytical querying.</p>
+          </div>
+          <div class="c-foot">
+            <span class="mono">SQL &amp; BigQuery</span>
+            <span class="verify-pill">Completed</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="cta-box">
+        <h2>Let's Work Together</h2>
+        <p>Available for Data Analyst, Business Analyst, and BI opportunities in Bengaluru or Remote.</p>
+        <div class="contact-row">
+          <a class="c-pill" href="mailto:karthiknknaik297@gmail.com">karthiknknaik297@gmail.com</a>
+          <a class="c-pill" href="tel:+917829435689">+91 78294 35689</a>
+          <a class="c-pill" href="https://www.linkedin.com/in/karthik-naik-/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="c-pill" href="https://github.com/KaRtHiK-030/data-analytics-hub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Karthik Nagaraj Naik • Bengaluru, India
+  </footer>
+
+  <script>
+    const widgetData = {
+      churn: {
+        k1Lbl: 'Monthly Risk', k1Val: '$139,131',
+        k2Lbl: 'Churn Rate', k2Val: '26.5%',
+        bars: [
+          { lbl: 'M2M', h: 95, peak: true },
+          { lbl: '1-Yr', h: 32 },
+          { lbl: '2-Yr', h: 12 },
+          { lbl: '0-1Y', h: 100, peak: true },
+          { lbl: 'E-Chk', h: 88 }
+        ],
+        insight: '<strong>Telecom Churn:</strong> Month-to-month contracts drive 42.7% churn across 7,043 analyzed customers.'
+      },
+      retail: {
+        k1Lbl: 'Locations', k1Val: '3 Stores',
+        k2Lbl: 'Peak Window', k2Val: '8–10 AM',
+        bars: [
+          { lbl: '7AM', h: 40 },
+          { lbl: '8AM', h: 85, peak: true },
+          { lbl: '9AM', h: 100, peak: true },
+          { lbl: '10AM', h: 78 },
+          { lbl: '12PM', h: 52 }
+        ],
+        insight: '<strong>Coffee Shop Sales:</strong> Dynamic KPIs & store slicers isolate morning rush revenue across 3 NYC locations.'
+      },
+      layoffs: {
+        k1Lbl: 'SQL Engine', k1Val: 'MySQL',
+        k2Lbl: 'Techniques', k2Val: 'CTEs + Win',
+        bars: [
+          { lbl: '2020', h: 48 },
+          { lbl: '2021', h: 22 },
+          { lbl: '2022', h: 82, peak: true },
+          { lbl: '2023', h: 100, peak: true },
+          { lbl: 'Top', h: 65 }
+        ],
+        insight: '<strong>Global Layoffs EDA:</strong> Deduplicated multi-year records and computed rolling monthly totals via window functions.'
+      }
+    };
+
+    function switchWidget(key, btn) {
+      document.querySelectorAll('.w-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = widgetData[key];
+      document.getElementById('w-k1-lbl').textContent = d.k1Lbl;
+      document.getElementById('w-k1-val').textContent = d.k1Val;
+      document.getElementById('w-k2-lbl').textContent = d.k2Lbl;
+      document.getElementById('w-k2-val').textContent = d.k2Val;
+      document.getElementById('w-insight').innerHTML = d.insight;
+
+      document.getElementById('w-bars').innerHTML = d.bars.map(b => `
+        <div class="w-bar-col">
+          <div class="w-bar ${b.peak ? 'peak' : ''}" style="height: ${b.h}%;"></div>
+          <span class="w-bar-lbl mono">${b.lbl}</span>
+        </div>
+      `).join('');
+    }
+    switchWidget('churn');
+
+    document.querySelectorAll('.spotlight').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    function filterProjects(tool, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.p-card').forEach(card => {
+        const tools = card.getAttribute('data-tools');
+        const show = (tool === 'all' || tools.includes(tool));
+        card.style.display = show ? (card.classList.contains('featured') && window.innerWidth > 960 ? 'grid' : 'flex') : 'none';
+      });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
+
