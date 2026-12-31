@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthik Nagaraj Naik | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-soft: #e0f2fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.05rem; color: var(--ink);
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px var(--teal-soft);
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 2.45rem; line-height: 1.15; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; max-width: 600px; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      transition: 0.18s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    .btn-primary:hover { background: #0369a1; text-decoration: none; }
+    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+
+    /* Hero Mini BI Panel */
+    .bi-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    .bi-panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.86rem; font-weight: 600; margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+    .bar-fill.teal { background: var(--teal); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 12px 0 44px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-card:nth-child(2) { border-top-color: var(--teal); }
+    .kpi-card:nth-child(3) { border-top-color: var(--amber); }
+    .kpi-card:nth-child(4) { border-top-color: #6366f1; }
+    .kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.75rem; font-weight: 800; margin: 4px 0 2px; color: var(--ink); }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 22px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .section-head h2 { font-size: 1.55rem; }
+    .section-head p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Filter Pills */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s;
+    }
+    .project-card:hover { transform: translateY(-3px); }
+    .project-thumb {
+      width: 100%; height: 185px; object-fit: cover; object-position: top;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f9;
+      display: block;
+    }
+    .thumb-placeholder {
+      height: 185px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(135deg, #f1f5f9, #e0f2fe);
+      border-bottom: 1px solid var(--border);
+      color: var(--primary); font-weight: 700; font-size: 0.98rem;
+      text-align: center; padding: 16px;
+    }
+    .thumb-placeholder span { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .project-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+    .project-body h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .project-body h3 a { color: var(--ink); }
+    .project-body h3 a:hover { color: var(--primary); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag {
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+    }
+    .project-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .insight-box {
+      background: #f8fafc; border-left: 3px solid var(--teal);
+      padding: 10px 12px; border-radius: 0 6px 6px 0;
+      font-size: 0.84rem; color: var(--ink); margin-bottom: 16px;
+    }
+    .project-footer {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      background: #fcfdff; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.88rem; font-weight: 600;
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;
+    }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px;
+    }
+    .skill-card h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 8px; }
+    .skill-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Certifications Table */
+    .table-wrap { overflow-x: auto; }
+    .cert-table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      font-size: 0.9rem;
+    }
+    .cert-table th, .cert-table td {
+      text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .cert-table th {
+      background: #f1f5f9; font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted);
+    }
+    .cert-table tr:last-child td { border-bottom: none; }
+    .cert-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .verify-pill {
+      display: inline-block; background: var(--teal-soft); color: var(--teal);
+      font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .verify-pill:hover { text-decoration: none; opacity: 0.85; }
+
+    /* Footer */
+    footer {
+      margin-top: 30px; padding: 36px 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.9rem; color: var(--muted);
+    }
+    .contact-row {
+      display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+      margin-bottom: 10px; font-weight: 500;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        Karthik Nagaraj Naik <span style="color: var(--muted); font-weight: 500;">| Data Analytics</span>
+      </div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <span class="badge">Open to Data Analyst Roles • Bengaluru, India</span>
+        <h1>Turning Raw Data Into Executive Decisions</h1>
+        <p>
+          I'm <strong>Karthik Nagaraj Naik</strong>, a Computer Science Engineering student specializing in
+          <strong>SQL, Python, Power BI, Tableau, and Excel</strong>. I build end-to-end analytics pipelines
+          and interactive dashboards that uncover churn drivers, revenue trends, and operational insights.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <!-- Replace # with your Resume PDF link once compiled -->
+          <a href="#" class="btn btn-outline" title="Resume link coming soon">Resume (Coming Soon)</a>
+          <a href="https://github.com/KaRtHiK-030" target="_blank" class="btn btn-outline">GitHub</a>
+          <a href="https://karthik-030.github.io/" target="_blank" class="btn btn-outline">SDE Portfolio</a>
+        </div>
+      </div>
+
+      <!-- Core Stack Visual Panel -->
+      <div class="bi-panel">
+        <div class="bi-panel-header">
+          <span>Analytics Stack Focus</span>
+          <span style="color: var(--teal);">● Active</span>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>SQL (MySQL / BigQuery)</span><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Power BI &amp; Tableau (DAX / Visuals)</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 88%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Python (Pandas / NumPy / Matplotlib)</span><span>85%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom: 0;">
+          <div class="bar-label"><span>Excel &amp; Cloud (Azure / AWS / Databricks)</span><span>80%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 80%;"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI STRIP -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Portfolio Projects</div>
+        <div class="kpi-value">3</div>
+        <div class="kpi-sub">End-to-End Analytics Builds</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Records Analyzed</div>
+        <div class="kpi-value">7,043+</div>
+        <div class="kpi-sub">Cleaned &amp; Modeled Datasets</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Revenue Risk Quantified</div>
+        <div class="kpi-value">$139K/mo</div>
+        <div class="kpi-sub">Telecom Churn Analysis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Verified Certificates</div>
+        <div class="kpi-value">3+</div>
+        <div class="kpi-sub">One Roadmap, Deloitte, Kaggle</div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Featured Analytics Projects</h2>
+          <p>Click any project title to open its live GitHub repository, code, and documentation.</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+          <button class="filter-btn" onclick="filterProjects('sql', this)">SQL</button>
+          <button class="filter-btn" onclick="filterProjects('powerbi', this)">Power BI</button>
+          <button class="filter-btn" onclick="filterProjects('python', this)">Python</button>
+          <button class="filter-btn" onclick="filterProjects('excel', this)">Excel</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card" data-tools="python sql powerbi">
+          <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">
+            <img
+              class="project-thumb"
+              src="https://raw.githubusercontent.com/KaRtHiK-030/telecom-churn-sql-powerbi/main/screenshots/churn_dashboard.png"
+              alt="Telecom Customer Churn Power BI Dashboard"
+            />
+          </a>
+          <div class="project-body">
+            <h3>
+              <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">
+                Telecom Customer Churn Analysis ↗
+              </a>
+            </h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+            </div>
+            <p>
+              End-to-end churn pipeline across 7,043 customer records. Resolved missing billing values and engineered
+              tenure cohorts in Python, quantified churn segments in MySQL, and built an executive Power BI dashboard.
+            </p>
+            <div class="insight-box">
+              <strong>Key Insight:</strong> 26.5% overall churn ($139,131/mo at risk), led by month-to-month contracts (42.7%) and 0–1 year tenure (47.4%).
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>End-to-End Pipeline</span>
+            <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">View Repository →</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" data-tools="excel powerbi">
+          <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" style="text-decoration: none;">
+            <div class="thumb-placeholder">
+              Coffee Shop Sales Dashboard
+              <span>Excel • Pivot Tables • KPI Slicers</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <h3>
+              <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">
+                Retail Coffee Shop Sales Dashboard ↗
+              </a>
+            </h3>
+            <div class="tags">
+              <span class="tag">Excel</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">KPI Design</span>
+            </div>
+            <p>
+              Interactive retail sales dashboard tracking monthly revenue trends, peak ordering hours, day-of-week volume,
+              and product category performance across multiple store locations.
+            </p>
+            <div class="insight-box">
+              <strong>Key Feature:</strong> Dynamic KPI cards and store-level slicers (Astoria, Hell's Kitchen, Lower Manhattan) for rapid drill-down.
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>BI &amp; Reporting</span>
+            <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">View Repository →</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" data-tools="sql">
+          <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" style="text-decoration: none;">
+            <div class="thumb-placeholder">
+              Global Tech Layoffs SQL Analysis
+              <span>MySQL • CTEs • Window Functions</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <h3>
+              <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">
+                Global Tech Layoffs — Data Cleaning &amp; EDA ↗
+              </a>
+            </h3>
+            <div class="tags">
+              <span class="tag">MySQL</span>
+              <span class="tag">Data Cleaning</span>
+              <span class="tag">EDA</span>
+            </div>
+            <p>
+              Cleaned and standardized a multi-year global tech layoffs dataset by removing duplicates, handling nulls,
+              and normalizing industry and location fields prior to exploratory SQL analysis.
+            </p>
+            <div class="insight-box">
+              <strong>SQL Techniques:</strong> CTEs, rolling monthly totals, and window functions to rank top impacted industries and companies.
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>SQL Analytics</span>
+            <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">View Repository →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2>Technical Skills</h2>
+          <p>Core analytics, visualization, and cloud data stack.</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Programming &amp; Querying</h3>
+          <p>SQL (MySQL, Google BigQuery), Python (Pandas, NumPy, Matplotlib), R</p>
+        </div>
+        <div class="skill-card">
+          <h3>BI &amp; Visualization</h3>
+          <p>Power BI (DAX, Power Query, Data Modeling), Tableau, Microsoft Excel (Pivot Tables, XLOOKUP,<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthik Nagaraj Naik | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-soft: #e0f2fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.05rem; color: var(--ink);
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px var(--teal-soft);
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 2.45rem; line-height: 1.15; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; max-width: 600px; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      transition: 0.18s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    .btn-primary:hover { background: #0369a1; text-decoration: none; }
+    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+
+    /* Hero Mini BI Panel */
+    .bi-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    .bi-panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.86rem; font-weight: 600; margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+    .bar-fill.teal { background: var(--teal); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 12px 0 44px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-card:nth-child(2) { border-top-color: var(--teal); }
+    .kpi-card:nth-child(3) { border-top-color: var(--amber); }
+    .kpi-card:nth-child(4) { border-top-color: #6366f1; }
+    .kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.75rem; font-weight: 800; margin: 4px 0 2px; color: var(--ink); }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 22px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .section-head h2 { font-size: 1.55rem; }
+    .section-head p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Filter Pills */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s;
+    }
+    .project-card:hover { transform: translateY(-3px); }
+    .project-thumb {
+      width: 100%; height: 185px; object-fit: cover; object-position: top;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f9;
+      display: block;
+    }
+    .thumb-placeholder {
+      height: 185px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(135deg, #f1f5f9, #e0f2fe);
+      border-bottom: 1px solid var(--border);
+      color: var(--primary); font-weight: 700; font-size: 0.98rem;
+      text-align: center; padding: 16px;
+    }
+    .thumb-placeholder span { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .project-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+    .project-body h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .project-body h3 a { color: var(--ink); }
+    .project-body h3 a:hover { color: var(--primary); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag {
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+    }
+    .project-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .insight-box {
+      background: #f8fafc; border-left: 3px solid var(--teal);
+      padding: 10px 12px; border-radius: 0 6px 6px 0;
+      font-size: 0.84rem; color: var(--ink); margin-bottom: 16px;
+    }
+    .project-footer {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      background: #fcfdff; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.88rem; font-weight: 600;
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;
+    }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px;
+    }
+    .skill-card h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 8px; }
+    .skill-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Certifications Table */
+    .table-wrap { overflow-x: auto; }
+    .cert-table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      font-size: 0.9rem;
+    }
+    .cert-table th, .cert-table td {
+      text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .cert-table th {
+      background: #f1f5f9; font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted);
+    }
+    .cert-table tr:last-child td { border-bottom: none; }
+    .cert-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .verify-pill {
+      display: inline-block; background: var(--teal-soft); color: var(--teal);
+      font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .verify-pill:hover { text-decoration: none; opacity: 0.85; }
+
+    /* Footer */
+    footer {
+      margin-top: 30px; padding: 36px 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.9rem; color: var(--muted);
+    }
+    .contact-row {
+      display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+      margin-bottom: 10px; font-weight: 500;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        Karthik Nagaraj Naik <span style="color: var(--muted); font-weight: 500;">| Data Analytics</span>
+      </div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <span class="badge">Open to Data Analyst Roles • Bengaluru, India</span>
+        <h1>Turning Raw Data Into Executive Decisions</h1>
+        <p>
+          I'm <strong>Karthik Nagaraj Naik</strong>, a Computer Science Engineering student specializing in
+          <strong>SQL, Python, Power BI, Tableau, and Excel</strong>. I build end-to-end analytics pipelines
+          and interactive dashboards that uncover churn drivers, revenue trends, and operational insights.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <!-- Replace # with your Resume PDF link once compiled -->
+          <a href="#" class="btn btn-outline" title="Resume link coming soon">Resume (Coming Soon)</a>
+          <a href="https://github.com/KaRtHiK-030" target="_blank" class="btn btn-outline">GitHub</a>
+          <a href="https://karthik-030.github.io/" target="_blank" class="btn btn-outline">SDE Portfolio</a>
+        </div>
+      </div>
+
+      <!-- Core Stack Visual Panel -->
+      <div class="bi-panel">
+        <div class="bi-panel-header">
+          <span>Analytics Stack Focus</span>
+          <span style="color: var(--teal);">● Active</span>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>SQL (MySQL / BigQuery)</span><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Power BI &amp; Tableau (DAX / Visuals)</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 88%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Python (Pandas / NumPy / Matplotlib)</span><span>85%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom: 0;">
+          <div class="bar-label"><span>Excel &amp; Cloud (Azure / AWS / Databricks)</span><span>80%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 80%;"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI STRIP -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Portfolio Projects</div>
+        <div class="kpi-value">3</div>
+        <div class="kpi-sub">End-to-End Analytics Builds</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Records Analyzed</div>
+        <div class="kpi-value">7,043+</div>
+        <div class="kpi-sub">Cleaned &amp; Modeled Datasets</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Revenue Risk Quantified</div>
+        <div class="kpi-value">$139K/mo</div>
+        <div class="kpi-sub">Telecom Churn Analysis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Verified Certificates</div>
+        <div class="kpi-value">3+</div>
+        <div class="kpi-sub">One Roadmap, Deloitte, Kaggle</div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Featured Analytics Projects</h2>
+          <p>Click any project title to open its live GitHub repository, code, and documentation.</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+          <button class="filter-btn" onclick="filterProjects('sql', this)">SQL</button>
+          <button class="filter-btn" onclick="filterProjects('powerbi', this)">Power BI</button>
+          <button class="filter-btn" onclick="filterProjects('python', this)">Python</button>
+          <button class="filter-btn" onclick="filterProjects('excel', this)">Excel</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card" data-tools="python sql powerbi">
+          <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">
+            <img
+              class="project-thumb"
+              src="https://raw.githubusercontent.com/KaRtHiK-030/telecom-churn-sql-powerbi/main/screenshots/churn_dashboard.png"
+              alt="Telecom Customer Churn Power BI Dashboard"
+            />
+          </a>
+          <div class="project-body">
+            <h3>
+              <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">
+                Telecom Customer Churn Analysis ↗
+              </a>
+            </h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+            </div>
+            <p>
+              End-to-end churn pipeline across 7,043 customer records. Resolved missing billing values and engineered
+              tenure cohorts in Python, quantified churn segments in MySQL, and built an executive Power BI dashboard.
+            </p>
+            <div class="insight-box">
+              <strong>Key Insight:</strong> 26.5% overall churn ($139,131/mo at risk), led by month-to-month contracts (42.7%) and 0–1 year tenure (47.4%).
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>End-to-End Pipeline</span>
+            <a href="https://github.com/KaRtHiK-030/telecom-churn-sql-powerbi" target="_blank">View Repository →</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" data-tools="excel powerbi">
+          <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank" style="text-decoration: none;">
+            <div class="thumb-placeholder">
+              Coffee Shop Sales Dashboard
+              <span>Excel • Pivot Tables • KPI Slicers</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <h3>
+              <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">
+                Retail Coffee Shop Sales Dashboard ↗
+              </a>
+            </h3>
+            <div class="tags">
+              <span class="tag">Excel</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">KPI Design</span>
+            </div>
+            <p>
+              Interactive retail sales dashboard tracking monthly revenue trends, peak ordering hours, day-of-week volume,
+              and product category performance across multiple store locations.
+            </p>
+            <div class="insight-box">
+              <strong>Key Feature:</strong> Dynamic KPI cards and store-level slicers (Astoria, Hell's Kitchen, Lower Manhattan) for rapid drill-down.
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>BI &amp; Reporting</span>
+            <a href="https://github.com/KaRtHiK-030/coffee-shop-sales-excel" target="_blank">View Repository →</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" data-tools="sql">
+          <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank" style="text-decoration: none;">
+            <div class="thumb-placeholder">
+              Global Tech Layoffs SQL Analysis
+              <span>MySQL • CTEs • Window Functions</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <h3>
+              <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">
+                Global Tech Layoffs — Data Cleaning &amp; EDA ↗
+              </a>
+            </h3>
+            <div class="tags">
+              <span class="tag">MySQL</span>
+              <span class="tag">Data Cleaning</span>
+              <span class="tag">EDA</span>
+            </div>
+            <p>
+              Cleaned and standardized a multi-year global tech layoffs dataset by removing duplicates, handling nulls,
+              and normalizing industry and location fields prior to exploratory SQL analysis.
+            </p>
+            <div class="insight-box">
+              <strong>SQL Techniques:</strong> CTEs, rolling monthly totals, and window functions to rank top impacted industries and companies.
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>SQL Analytics</span>
+            <a href="https://github.com/KaRtHiK-030/global-tech-layoffs-sql" target="_blank">View Repository →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2>Technical Skills</h2>
+          <p>Core analytics, visualization, and cloud data stack.</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Programming &amp; Querying</h3>
+          <p>SQL (MySQL, Google BigQuery), Python (Pandas, NumPy, Matplotlib), R</p>
+        </div>
+        <div class="skill-card">
+          <h3>BI &amp; Visualization</h3>
+          <p>Power BI (DAX, Power Query, Data Modeling), Tableau, Microsoft Excel (Pivot Tables, XLOOKUP,
